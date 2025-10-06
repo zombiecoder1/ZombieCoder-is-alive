@@ -1,0 +1,365 @@
+{
+  "timestamp": "Thu Oct  2 16:23:03 2025",
+  "tests": [
+    {
+      "model": "gpt-3.5-turbo",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-72195fb7-f85b-4d99-a629-6b5d72d8f0f4",
+        "object": "chat.completion",
+        "created": 1759400583,
+        "model": "gpt-3.5-turbo",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model gpt-3.5-turbo\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.00s",
+          "confidence": 0.91,
+          "session_id": "2f920c35-2b86-4edc-ad4f-847252d31d01",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "09365731-77c9-460f-84ed-3ca2ac452a72",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-4",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-c180b9ae-3656-43c7-a64e-66b17e68d257",
+        "object": "chat.completion",
+        "created": 1759400583,
+        "model": "gpt-4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model gpt-4\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "d86f88c6-5d1f-43e6-86c4-b8b32836f395",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "e19cd3da-d866-46b6-9604-7433368422cd",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-4-turbo",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-cabf7716-c9d8-4be2-94b4-cba5a4738094",
+        "object": "chat.completion",
+        "created": 1759400584,
+        "model": "gpt-4-turbo",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model gpt-4-turbo\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "674358e7-69d3-4c5b-8a9e-78f6510bd2b3",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "37bc974a-97ad-444a-9189-5a160fd566c4",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "codex",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-f2d88a3b-282a-4469-944a-1e9317a1197f",
+        "object": "chat.completion",
+        "created": 1759400584,
+        "model": "codex",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model codex\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "08728513-d72c-45bd-919d-c3f758963885",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "43f541cd-54be-4dc0-822d-862a18ab35c9",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "davinci-codex",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-d0a67e9c-92d0-4795-a534-df413f7887c2",
+        "object": "chat.completion",
+        "created": 1759400584,
+        "model": "davinci-codex",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model davinci-codex\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "61f4faf5-7eca-4608-9a1b-8ba6df680c2c",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "a74f7663-9be5-4ba6-b4bd-9761fb8bb31d",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "claude-instant",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-9941fe4c-c9ce-4d96-b6b6-779bd961e6e1",
+        "object": "chat.completion",
+        "created": 1759400584,
+        "model": "claude-instant",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model claude-instant\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.01s",
+          "confidence": 0.91,
+          "session_id": "c658603e-70f2-4be9-999e-7a891624556f",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "55da7a7f-6e55-4191-8bec-8fc701f8a08f",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "claude",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-8d0cea7c-8f6d-48ce-ab13-4eaeb2e2f30f",
+        "object": "chat.completion",
+        "created": 1759400585,
+        "model": "claude",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model claude\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "d4c33d3b-da40-4eff-b121-bcf72bd0c01e",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "683c4e2b-5f2b-45d8-bdab-249e01f8107d",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "tts-1",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-8008d94f-a80b-437e-b390-f87ea193ae85",
+        "object": "chat.completion",
+        "created": 1759400585,
+        "model": "tts-1",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model tts-1\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "fe187755-8489-475e-bff6-04c7f3653e85",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "ee4f9bde-a335-47ed-9e91-24d3a253b4be",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "whisper-1",
+      "ok": true,
+      "status_code": 200,
+      "response": {
+        "id": "chatcmpl-cb25972b-538e-48d0-873a-d09d080c99ac",
+        "object": "chat.completion",
+        "created": 1759400585,
+        "model": "whisper-1",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Generated test cases for: End-to-end retest for model whisper-1\nimport pytest\n\ndef test_function():\n    \"\"\"Test function for the given requirement\"\"\"\n    # Add your test logic here\n    assert True\n\ndef test_edge_cases():\n    \"\"\"Test edge cases\"\"\"\n    # Test boundary conditions\n    pass\n\ndef test_error_handling():\n    \"\"\"Test error handling\"\"\"\n    # Test error scenarios\n    pass\n\nif __name__ == \"__main__\":\n    pytest.main([__file__])"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 53,
+          "total_tokens": 58
+        },
+        "meta": {
+          "memory_used": true,
+          "processing_time": "0.02s",
+          "confidence": 0.91,
+          "session_id": "190996c7-a90b-450a-961e-e2da49f4d479",
+          "gateway": true,
+          "routed_to": "testing",
+          "agent_url": "http://127.0.0.1:8006",
+          "task_id": "801004bc-d638-4b5b-98d3-74a3934e5e8e",
+          "priority": "LOW",
+          "cached": false,
+          "cache_hit": false
+        }
+      },
+      "error": null
+    }
+  ]
+}

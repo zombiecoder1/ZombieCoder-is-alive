@@ -1,0 +1,41 @@
+﻿# Virtual Environment
+venv/
+env/
+ENV/
+
+# Node modules
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+
+# Database
+*.db
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Audio files
+*.mp3
+
+# Backups
+backup_*
+*.bak

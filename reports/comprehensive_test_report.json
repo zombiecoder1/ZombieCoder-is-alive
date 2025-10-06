@@ -1,0 +1,639 @@
+{
+  "test_date": "2025-10-02T21:10:26.052678",
+  "gateway_health": {
+    "gateway_accessible": true,
+    "models_endpoint": true,
+    "available_models": [
+      "gpt-3.5-turbo",
+      "gpt-4",
+      "gpt-4-turbo",
+      "codex",
+      "davinci-codex",
+      "claude-instant",
+      "claude",
+      "tts-1",
+      "whisper-1"
+    ],
+    "response_time": 0.003627777099609375
+  },
+  "agent_results": {
+    "bengali_nlp": {
+      "direct": {
+        "agent": "bengali_nlp",
+        "port": 8002,
+        "model": "gpt-3.5-turbo",
+        "direct_tests": [
+          {
+            "prompt": "বাংলা ভাষায় একটি Python function লিখুন যা দুটি সংখ্যা যোগ করে",
+            "response_time": 0.00423121452331543,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "আমার কোডে কি সমস্যা আছে? def add(a, b): return a + b",
+            "response_time": 0.005388498306274414,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "বাংলায় একটি hello world প্রোগ্রাম লিখুন",
+            "response_time": 0.008723258972167969,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Python এ list comprehension কিভাবে ব্যবহার করব?",
+            "response_time": 0.0074977874755859375,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "বাংলা ভাষায় variable কি?",
+            "response_time": 0.008368968963623047,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "bengali_nlp",
+        "gateway_tests": [
+          {
+            "prompt": "বাংলা ভাষায় একটি Python function লিখুন যা দুটি সংখ্যা যোগ করে",
+            "response_time": 0.8521642684936523,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "আমার কোডে কি সমস্যা আছে? def add(a, b): return a + b",
+            "response_time": 0.009696483612060547,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "বাংলায় একটি hello world প্রোগ্রাম লিখুন",
+            "response_time": 0.0059392452239990234,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Python এ list comprehension কিভাবে ব্যবহার করব?",
+            "response_time": 0.007654905319213867,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "বাংলা ভাষায় variable কি?",
+            "response_time": 0.007991552352905273,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    },
+    "code_generation": {
+      "direct": {
+        "agent": "code_generation",
+        "port": 8003,
+        "model": "codex",
+        "direct_tests": [
+          {
+            "prompt": "Write a Python function to calculate factorial",
+            "response_time": 0.012366294860839844,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create a React component for user login",
+            "response_time": 0.005357027053833008,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate a SQL query to find top 10 users",
+            "response_time": 0.014205455780029297,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write a JavaScript function to validate email",
+            "response_time": 0.005229949951171875,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create a Python class for a bank account",
+            "response_time": 0.010224342346191406,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "code_generation",
+        "gateway_tests": [
+          {
+            "prompt": "Write a Python function to calculate factorial",
+            "response_time": 0.8639423847198486,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create a React component for user login",
+            "response_time": 0.015496492385864258,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate a SQL query to find top 10 users",
+            "response_time": 0.008768081665039062,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write a JavaScript function to validate email",
+            "response_time": 0.010823965072631836,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create a Python class for a bank account",
+            "response_time": 0.012705326080322266,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    },
+    "code_review": {
+      "direct": {
+        "agent": "code_review",
+        "port": 8004,
+        "model": "gpt-4",
+        "direct_tests": [
+          {
+            "prompt": "Review this code: def add(a, b): return a + b",
+            "response_time": 2.021730422973633,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8004 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Check this function: def divide(a, b): return a/b",
+            "response_time": 2.0187671184539795,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8004 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Analyze this code: for i in range(10): print(i)",
+            "response_time": 2.038571357727051,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8004 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Review this class: class User: pass",
+            "response_time": 2.05010724067688,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8004 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Check this loop: while True: pass",
+            "response_time": 2.0266571044921875,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8004 ssl:default [The remote computer refused the network connection]"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "code_review",
+        "gateway_tests": [
+          {
+            "prompt": "Review this code: def add(a, b): return a + b",
+            "response_time": 0.010816097259521484,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Check this function: def divide(a, b): return a/b",
+            "response_time": 0.0029783248901367188,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Analyze this code: for i in range(10): print(i)",
+            "response_time": 0.007493495941162109,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Review this class: class User: pass",
+            "response_time": 0.0035216808319091797,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Check this loop: while True: pass",
+            "response_time": 0.6715679168701172,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    },
+    "testing": {
+      "direct": {
+        "agent": "testing",
+        "port": 8006,
+        "model": "gpt-4-turbo",
+        "direct_tests": [
+          {
+            "prompt": "Write unit tests for a calculator function",
+            "response_time": 2.0361671447753906,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8006 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Create test cases for user authentication",
+            "response_time": 2.021582841873169,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8006 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Generate integration tests for API endpoints",
+            "response_time": 2.032093048095703,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8006 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Write performance tests for database queries",
+            "response_time": 2.0335028171539307,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8006 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Create test scenarios for error handling",
+            "response_time": 2.077352523803711,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8006 ssl:default [The remote computer refused the network connection]"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "testing",
+        "gateway_tests": [
+          {
+            "prompt": "Write unit tests for a calculator function",
+            "response_time": 0.004413604736328125,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create test cases for user authentication",
+            "response_time": 0.007912635803222656,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate integration tests for API endpoints",
+            "response_time": 0.005079746246337891,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write performance tests for database queries",
+            "response_time": 0.006956338882446289,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create test scenarios for error handling",
+            "response_time": 0.01260232925415039,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    },
+    "documentation": {
+      "direct": {
+        "agent": "documentation",
+        "port": 8005,
+        "model": "claude",
+        "direct_tests": [
+          {
+            "prompt": "Document this API: POST /api/users",
+            "response_time": 0.01053619384765625,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create documentation for a Python function",
+            "response_time": 0.005087375640869141,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write user guide for login feature",
+            "response_time": 0.009495019912719727,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Document database schema for users table",
+            "response_time": 0.0060062408447265625,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create API documentation for authentication",
+            "response_time": 0.007296323776245117,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "documentation",
+        "gateway_tests": [
+          {
+            "prompt": "Document this API: POST /api/users",
+            "response_time": 0.005071878433227539,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create documentation for a Python function",
+            "response_time": 0.00541377067565918,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write user guide for login feature",
+            "response_time": 0.011563301086425781,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Document database schema for users table",
+            "response_time": 0.009426355361938477,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create API documentation for authentication",
+            "response_time": 0.011297941207885742,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    },
+    "deployment": {
+      "direct": {
+        "agent": "deployment",
+        "port": 8007,
+        "model": "davinci-codex",
+        "direct_tests": [
+          {
+            "prompt": "Create Dockerfile for Python Flask app",
+            "response_time": 0.007747173309326172,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate Kubernetes deployment config",
+            "response_time": 0.0064623355865478516,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create CI/CD pipeline for Node.js app",
+            "response_time": 0.00665593147277832,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write deployment script for production",
+            "response_time": 0.00813603401184082,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create monitoring setup for web application",
+            "response_time": 0.034232378005981445,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "deployment",
+        "gateway_tests": [
+          {
+            "prompt": "Create Dockerfile for Python Flask app",
+            "response_time": 0.4378471374511719,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate Kubernetes deployment config",
+            "response_time": 0.005591154098510742,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create CI/CD pipeline for Node.js app",
+            "response_time": 0.006831169128417969,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Write deployment script for production",
+            "response_time": 0.009583711624145508,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create monitoring setup for web application",
+            "response_time": 0.006665945053100586,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    },
+    "voice_processor": {
+      "direct": {
+        "agent": "voice_processor",
+        "port": 8014,
+        "model": "whisper-1",
+        "direct_tests": [
+          {
+            "prompt": "Convert this text to speech: Hello World",
+            "response_time": 2.0339438915252686,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8014 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Generate audio for: Welcome to our application",
+            "response_time": 2.0314903259277344,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8014 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Create voice response for: Thank you for using our service",
+            "response_time": 2.056352376937866,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8014 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Convert Bengali text to speech: ধন্যবাদ",
+            "response_time": 2.023898124694824,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8014 ssl:default [The remote computer refused the network connection]"
+          },
+          {
+            "prompt": "Generate audio greeting: Good morning",
+            "response_time": 2.040576934814453,
+            "status": "error",
+            "error": "Cannot connect to host 127.0.0.1:8014 ssl:default [The remote computer refused the network connection]"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0
+      },
+      "gateway": {
+        "agent": "voice_processor",
+        "gateway_tests": [
+          {
+            "prompt": "Convert this text to speech: Hello World",
+            "response_time": 0.1084127426147461,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate audio for: Welcome to our application",
+            "response_time": 0.004999876022338867,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Create voice response for: Thank you for using our service",
+            "response_time": 0.006217241287231445,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Convert Bengali text to speech: ধন্যবাদ",
+            "response_time": 0.06746792793273926,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          },
+          {
+            "prompt": "Generate audio greeting: Good morning",
+            "response_time": 0.45278048515319824,
+            "status": "failed",
+            "error": "HTTP 401: {\"detail\":\"Invalid authorization header\"}"
+          }
+        ],
+        "success_count": 0,
+        "failure_count": 5,
+        "response_times": [],
+        "avg_response_time": 0,
+        "success_rate": 0.0,
+        "routing_accuracy": 0.0
+      },
+      "overall_success_rate": 0.0,
+      "overall_avg_response_time": 0
+    }
+  },
+  "summary": {
+    "total_agents": 7,
+    "working_agents": 0,
+    "total_tests": 70,
+    "total_success": 0,
+    "overall_success_rate": 0.0,
+    "test_success_rate": 0.0,
+    "avg_response_time": 0
+  }
+}
