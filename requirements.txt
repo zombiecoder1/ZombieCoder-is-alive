@@ -21,7 +21,7 @@ gtts>=2.2.0
 sqlalchemy>=2.0.0
 
 # Async & Concurrency
-aioredis>=2.0.0
+# Note: aioredis deprecated, use redis library's async support instead
 
 # Utilities & Helpers
 typing-extensions>=4.0.0

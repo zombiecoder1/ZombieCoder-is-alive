@@ -1,0 +1,79 @@
+agent_key: code_generation
+name: Code Generation Agent
+description: AI-powered code generation for multiple languages
+host: http://127.0.0.1:8003
+healthcheck: /health
+status_endpoint: /api/status
+port: 8003
+
+# OpenAI-compatible models
+models:
+  - codex
+  - davinci-codex
+
+# Agent metadata
+meta:
+  owner: Mohammad Bhai
+  version: 1.0.0
+  language: english
+  primary_use: code_generation
+  
+# Agent capabilities
+capabilities:
+  - code_generation
+  - function_creation
+  - class_generation
+  - api_development
+  - boilerplate_code
+  - code_explanation
+
+# Memory configuration
+memory:
+  type: database
+  window_size: 10
+  persistent: true
+  session_based: true
+
+# Routing rules
+routes:
+  - match:
+      contains:
+        - "generate"
+        - "create"
+        - "write code"
+        - "function"
+        - "class"
+        - "api"
+        - "build"
+        - "develop"
+        - "implement"
+        - "make a"
+        - "তৈরি করো"
+    priority: 9
+    
+  - match:
+      contains:
+        - "python"
+        - "javascript"
+        - "typescript"
+        - "java"
+        - "golang"
+        - "rust"
+    priority: 8
+    description: "Programming language keywords"
+
+# Performance settings
+performance:
+  timeout: 45
+  retry_count: 2
+  circuit_breaker:
+    enabled: true
+    threshold: 5
+    timeout: 60
+
+# Health check settings
+health:
+  check_interval: 30
+  failure_threshold: 3
+  success_threshold: 2
+

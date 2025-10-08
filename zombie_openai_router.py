@@ -348,19 +348,12 @@ async def chat_completions(
         # Get user query for cache check
         user_query = " ".join([msg.content for msg in request.messages if msg.role == "user"])
         
-        # Check cache first (only for non-streaming requests)
-        if not request.stream:
-            cached_response = await cache_manager.get_cached_response(user_query, agent_key)
-            if cached_response:
-                logger.info(f"🎯 Cache hit for {agent_key}: {user_query[:50]}...")
-                cached_response["meta"] = {
-                    "gateway": True,
-                    "routed_to": agent_key,
-                    "agent_url": agent_url,
-                    "cached": True,
-                    "cache_hit": True
-                }
-                return cached_response
+        # TODO: Cache check disabled temporarily - get_cached_response method not implemented
+        # if not request.stream:
+        #     cached_response = await cache_manager.get_cached_response(user_query, agent_key)
+        #     if cached_response:
+        #         logger.info(f"🎯 Cache hit for {agent_key}: {user_query[:50]}...")
+        #         return cached_response
         
         logger.info(f"Routing request to {agent_key} ({agent_url}) - Streaming: {request.stream}")
         
@@ -503,18 +496,18 @@ async def health_check():
     health_status["optimizations"] = {
         "cache": {
             "active": True,
-            "hit_rate": cache_stats["hit_rate"],
-            "cache_size": cache_stats["cache_size"]
+            "hit_rate": cache_stats.get("hit_rate", 0.0),
+            "cache_size": cache_stats.get("cache_size", 0)
         },
         "task_queue": {
-            "active": queue_stats["system_load"]["running"],
-            "total_tasks": queue_stats["total_tasks"],
-            "active_workers": queue_stats["system_load"]["active_workers"]
+            "active": queue_stats.get("system_load", {}).get("running", False),
+            "total_tasks": queue_stats.get("total_tasks", 0),
+            "active_workers": queue_stats.get("system_load", {}).get("active_workers", 0)
         },
         "connection_pool": {
             "active": connection_monitor.monitoring,
-            "health_score": connection_monitor.get_health_status()["health_score"],
-            "status": connection_monitor.get_health_status()["status"]
+            "health_score": connection_monitor.get_health_status().get("health_score", 0.0),
+            "status": connection_monitor.get_health_status().get("status", "unknown")
         },
         "streaming": {
             "supported": True,
