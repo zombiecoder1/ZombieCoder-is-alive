@@ -1,0 +1,221 @@
+{
+  "continue.models": [
+    {
+      "title": "ZombieCoder Gateway (Smart Routing)",
+      "provider": "openai",
+      "model": "gpt-3.5-turbo",
+      "apiKey": "sk-sahon-personal-2024",
+      "apiBase": "http://127.0.0.1:8001/v1",
+      "contextLength": 32000,
+      "temperature": 0.7,
+      "description": "Smart routing with Bengali NLP, Code Generation, Review, Testing"
+    },
+    {
+      "title": "ZombieCoder Orchestrator (Intent Classification)",
+      "provider": "openai", 
+      "model": "gpt-3.5-turbo",
+      "apiKey": "sk-sahon-personal-2024",
+      "apiBase": "http://127.0.0.1:8100/v1",
+      "contextLength": 32000,
+      "temperature": 0.7,
+      "description": "Intelligent intent classification and agent routing"
+    },
+    {
+      "title": "Bengali NLP Agent",
+      "provider": "openai",
+      "model": "gpt-3.5-turbo", 
+      "apiKey": "sk-sahon-personal-2024",
+      "apiBase": "http://127.0.0.1:8002/v1",
+      "contextLength": 16000,
+      "temperature": 0.5,
+      "description": "Bengali language processing and translation"
+    }
+  ],
+  "continue.customCommands": [
+    {
+      "name": "zombie-code-gen",
+      "description": "Generate code using ZombieCoder Code Generation Agent",
+      "prompt": "Generate code for: {{input}}. Use ZombieCoder Code Generation Agent with best practices.",
+      "model": {
+        "provider": "openai",
+        "model": "gpt-3.5-turbo",
+        "apiKey": "sk-sahon-personal-2024", 
+        "apiBase": "http://127.0.0.1:8001/v1"
+      }
+    },
+    {
+      "name": "zombie-code-review",
+      "description": "Review code using ZombieCoder Code Review Agent",
+      "prompt": "Review this code for errors, best practices, and improvements: {{input}}",
+      "model": {
+        "provider": "openai",
+        "model": "gpt-3.5-turbo",
+        "apiKey": "sk-sahon-personal-2024",
+        "apiBase": "http://127.0.0.1:8001/v1"
+      }
+    },
+    {
+      "name": "zombie-bengali",
+      "description": "Bengali language processing and translation",
+      "prompt": "Process Bengali text or translate: {{input}}",
+      "model": {
+        "provider": "openai",
+        "model": "gpt-3.5-turbo",
+        "apiKey": "sk-sahon-personal-2024",
+        "apiBase": "http://127.0.0.1:8002/v1"
+      }
+    },
+    {
+      "name": "zombie-debug",
+      "description": "Debug code with ZombieCoder",
+      "prompt": "Debug this code and explain the issues: {{input}}",
+      "model": {
+        "provider": "openai",
+        "model": "gpt-3.5-turbo",
+        "apiKey": "sk-sahon-personal-2024",
+        "apiBase": "http://127.0.0.1:8001/v1"
+      }
+    }
+  ],
+  "continue.contextProviders": [
+    {
+      "name": "zombiecoder-dashboard",
+      "description": "Access ZombieCoder Dashboard data",
+      "endpoint": "http://127.0.0.1:8200/monitor/data"
+    },
+    {
+      "name": "zombiecoder-agents",
+      "description": "Get agent status and performance",
+      "endpoint": "http://127.0.0.1:8001/health"
+    }
+  ],
+  "continue.slashCommands": [
+    {
+      "name": "/zombie",
+      "description": "Use ZombieCoder Gateway for AI assistance",
+      "action": "chat",
+      "model": "ZombieCoder Gateway (Smart Routing)"
+    },
+    {
+      "name": "/code",
+      "description": "Generate code with ZombieCoder",
+      "action": "code",
+      "model": "ZombieCoder Gateway (Smart Routing)"
+    },
+    {
+      "name": "/review", 
+      "description": "Review code with ZombieCoder",
+      "action": "review",
+      "model": "ZombieCoder Gateway (Smart Routing)"
+    },
+    {
+      "name": "/bengali",
+      "description": "Bengali language processing",
+      "action": "translate",
+      "model": "Bengali NLP Agent"
+    }
+  ],
+  "continue.enableAutoComplete": true,
+  "continue.enableCodeActions": true,
+  "continue.enableChat": true,
+  "continue.enableInlineEdit": true,
+  "continue.enableTabAutocomplete": true,
+  "continue.maxTokens": 32000,
+  "continue.temperature": 0.7,
+  "continue.showDialog": true,
+  "continue.showDiff": true,
+  "continue.showContext": true,
+  "continue.showModelSelector": true,
+  "continue.allowAnonymousTelemetry": false,
+  "continue.allowCustomPrompts": true,
+  "continue.allowCustomCommands": true,
+  "continue.allowContextProviders": true,
+  "continue.allowSlashCommands": true,
+  "continue.defaultModel": "ZombieCoder Gateway (Smart Routing)",
+  "continue.autoCompleteDelay": 100,
+  "continue.autoCompleteMaxTokens": 200,
+  "continue.chatMaxTokens": 4000,
+  "continue.codeGenerationMaxTokens": 8000,
+  "continue.reviewMaxTokens": 2000,
+  "continue.translationMaxTokens": 1000,
+  "continue.debugMaxTokens": 3000,
+  "continue.bengaliMaxTokens": 1500,
+  "continue.streaming": true,
+  "continue.streamingDelay": 50,
+  "continue.retryAttempts": 3,
+  "continue.retryDelay": 1000,
+  "continue.timeout": 30000,
+  "continue.connectionTimeout": 5000,
+  "continue.requestTimeout": 25000,
+  "continue.keepAlive": true,
+  "continue.keepAliveInterval": 30000,
+  "continue.autoReconnect": true,
+  "continue.autoReconnectDelay": 2000,
+  "continue.healthCheck": true,
+  "continue.healthCheckInterval": 60000,
+  "continue.performanceMonitoring": true,
+  "continue.errorReporting": true,
+  "continue.usageAnalytics": false,
+  "continue.customPrompts": [
+    {
+      "name": "zombie-optimize",
+      "description": "Optimize code with ZombieCoder",
+      "prompt": "Optimize this code for performance and best practices: {{input}}"
+    },
+    {
+      "name": "zombie-explain",
+      "description": "Explain code with ZombieCoder",
+      "prompt": "Explain this code in detail: {{input}}"
+    },
+    {
+      "name": "zombie-refactor",
+      "description": "Refactor code with ZombieCoder",
+      "prompt": "Refactor this code for better structure and readability: {{input}}"
+    }
+  ],
+  "continue.customContextProviders": [
+    {
+      "name": "zombiecoder-status",
+      "description": "Get ZombieCoder system status",
+      "endpoint": "http://127.0.0.1:8200/monitor/data",
+      "timeout": 5000
+    },
+    {
+      "name": "zombiecoder-health",
+      "description": "Check ZombieCoder health status",
+      "endpoint": "http://127.0.0.1:8001/health",
+      "timeout": 3000
+    }
+  ],
+  "continue.workspaceSettings": {
+    "enableZombieCoder": true,
+    "zombieCoderEndpoint": "http://127.0.0.1:8001/v1/chat/completions",
+    "zombieCoderApiKey": "sk-sahon-personal-2024",
+    "zombieCoderModel": "gpt-3.5-turbo",
+    "zombieCoderMaxTokens": 32000,
+    "zombieCoderTemperature": 0.7,
+    "zombieCoderStreaming": true,
+    "zombieCoderAutoComplete": true,
+    "zombieCoderCodeActions": true,
+    "zombieCoderInlineEdit": true,
+    "zombieCoderBengaliSupport": true,
+    "zombieCoderSmartRouting": true,
+    "zombieCoderAgentSelection": "auto"
+  },
+  "continue.integrationSettings": {
+    "zombiecoder": {
+      "enabled": true,
+      "endpoint": "http://127.0.0.1:8001/v1/chat/completions",
+      "apiKey": "sk-sahon-personal-2024",
+      "model": "gpt-3.5-turbo",
+      "maxTokens": 32000,
+      "temperature": 0.7,
+      "streaming": true,
+      "timeout": 30000,
+      "retryAttempts": 3,
+      "autoReconnect": true,
+      "healthCheck": true,
+      "performanceMonitoring": true
+    }
+  }
+}

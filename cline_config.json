@@ -1,0 +1,195 @@
+{
+  "name": "ZombieCoder Cline Integration",
+  "description": "Configuration for Cline VS Code extension with ZombieCoder Gateway",
+  "version": "1.0.0",
+  "cline_config": {
+    "apiProvider": "OpenAI Compatible",
+    "apiEndpoint": "http://127.0.0.1:8001/v1/chat/completions",
+    "apiKey": "sk-sahon-personal-2024",
+    "model": "gpt-3.5-turbo",
+    "customHeaders": [
+      {
+        "name": "Authorization",
+        "value": "Bearer sk-sahon-personal-2024"
+      },
+      {
+        "name": "Content-Type", 
+        "value": "application/json"
+      },
+      {
+        "name": "X-ZombieCoder-Source",
+        "value": "cline-integration"
+      },
+      {
+        "name": "X-ZombieCoder-User",
+        "value": "sahon"
+      }
+    ],
+    "modelConfiguration": {
+      "temperature": 0.7,
+      "maxTokens": 32000,
+      "topP": 1.0,
+      "frequencyPenalty": 0.0,
+      "presencePenalty": 0.0,
+      "stop": null,
+      "stream": true
+    },
+    "zombiecoderEndpoints": {
+      "gateway": "http://127.0.0.1:8001/v1/chat/completions",
+      "orchestrator": "http://127.0.0.1:8100/orchestrate",
+      "bengali_nlp": "http://127.0.0.1:8002/",
+      "code_generation": "http://127.0.0.1:8003/",
+      "code_review": "http://127.0.0.1:8004/",
+      "documentation": "http://127.0.0.1:8005/",
+      "testing": "http://127.0.0.1:8006/",
+      "deployment": "http://127.0.0.1:8007/",
+      "dashboard": "http://127.0.0.1:8200/monitor"
+    },
+    "agentCapabilities": {
+      "smartRouting": true,
+      "bengaliNLP": true,
+      "codeGeneration": true,
+      "codeReview": true,
+      "documentation": true,
+      "testing": true,
+      "deployment": true,
+      "realTimeMonitoring": true
+    },
+    "personalAccess": {
+      "userId": "sahon_personal",
+      "apiKey": "sk-sahon-personal-2024",
+      "dailyTokens": 1000000,
+      "hourlyTokens": 100000,
+      "monthlyTokens": 10000000,
+      "maxTokensPerRequest": 32000,
+      "requestsPerMinute": 1000,
+      "unlimitedAccess": true
+    }
+  },
+  "vscode_settings": {
+    "cline.apiProvider": "OpenAI Compatible",
+    "cline.apiEndpoint": "http://127.0.0.1:8001/v1/chat/completions",
+    "cline.apiKey": "sk-sahon-personal-2024",
+    "cline.model": "gpt-3.5-turbo",
+    "cline.customHeaders": [
+      {
+        "name": "Authorization",
+        "value": "Bearer sk-sahon-personal-2024"
+      },
+      {
+        "name": "X-ZombieCoder-Source",
+        "value": "cline-integration"
+      }
+    ],
+    "cline.modelConfiguration": {
+      "temperature": 0.7,
+      "maxTokens": 32000,
+      "stream": true
+    },
+    "cline.zombiecoderIntegration": {
+      "enabled": true,
+      "smartRouting": true,
+      "bengaliSupport": true,
+      "agentSelection": "auto",
+      "realTimeMonitoring": true
+    },
+    "cline.capabilities": {
+      "fileOperations": true,
+      "codeGeneration": true,
+      "codeReview": true,
+      "projectExploration": true,
+      "terminalAccess": true,
+      "browserAccess": true,
+      "mcpSupport": true,
+      "toolCreation": true
+    }
+  },
+  "setup_instructions": {
+    "step1": "Install Cline VS Code extension",
+    "step2": "Start ZombieCoder servers",
+    "step3": "Configure Cline with ZombieCoder endpoint",
+    "step4": "Add custom headers for ZombieCoder integration",
+    "step5": "Test connection and capabilities"
+  },
+  "usage_guide": {
+    "basic_usage": "Use Cline chat to interact with ZombieCoder AI agents",
+    "code_generation": "Ask Cline to generate code using ZombieCoder agents",
+    "code_review": "Request code review from ZombieCoder specialists",
+    "bengali_processing": "Use Bengali NLP agent through Cline",
+    "project_analysis": "Let Cline analyze your project with ZombieCoder insights",
+    "file_operations": "Cline can create, edit, and manage files with AI assistance",
+    "terminal_commands": "Execute terminal commands with ZombieCoder guidance",
+    "browser_research": "Use Cline's browser access for research and verification"
+  },
+  "mcp_tools": [
+    {
+      "name": "zombiecoder_status",
+      "description": "Get ZombieCoder system status and health",
+      "endpoint": "http://127.0.0.1:8200/monitor/data",
+      "method": "GET"
+    },
+    {
+      "name": "zombiecoder_health",
+      "description": "Check individual agent health",
+      "endpoint": "http://127.0.0.1:8001/health",
+      "method": "GET"
+    },
+    {
+      "name": "zombiecoder_chat",
+      "description": "Direct chat with ZombieCoder Gateway",
+      "endpoint": "http://127.0.0.1:8001/v1/chat/completions",
+      "method": "POST"
+    },
+    {
+      "name": "zombiecoder_bengali",
+      "description": "Bengali language processing",
+      "endpoint": "http://127.0.0.1:8002/",
+      "method": "POST"
+    },
+    {
+      "name": "zombiecoder_code_gen",
+      "description": "Code generation with specialized agent",
+      "endpoint": "http://127.0.0.1:8003/",
+      "method": "POST"
+    },
+    {
+      "name": "zombiecoder_code_review",
+      "description": "Code review with specialized agent",
+      "endpoint": "http://127.0.0.1:8004/",
+      "method": "POST"
+    }
+  ],
+  "example_commands": [
+    {
+      "command": "Generate a Python REST API using ZombieCoder",
+      "description": "Uses ZombieCoder Code Generation Agent through Cline"
+    },
+    {
+      "command": "Review this code for errors and improvements",
+      "description": "Uses ZombieCoder Code Review Agent through Cline"
+    },
+    {
+      "command": "Translate this text to Bengali",
+      "description": "Uses ZombieCoder Bengali NLP Agent through Cline"
+    },
+    {
+      "command": "Analyze this project structure and suggest improvements",
+      "description": "Uses ZombieCoder Documentation Agent through Cline"
+    },
+    {
+      "command": "Create unit tests for this function",
+      "description": "Uses ZombieCoder Testing Agent through Cline"
+    },
+    {
+      "command": "Help me deploy this application",
+      "description": "Uses ZombieCoder Deployment Agent through Cline"
+    }
+  ],
+  "troubleshooting": {
+    "connection_failed": "Check if ZombieCoder servers are running on correct ports",
+    "api_key_invalid": "Verify API key is correct and has proper permissions",
+    "model_not_responding": "Check model configuration and endpoint URL",
+    "headers_missing": "Ensure all required custom headers are configured",
+    "timeout_issues": "Increase timeout settings in model configuration"
+  }
+}
