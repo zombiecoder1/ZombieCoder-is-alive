@@ -1,22 +1,22 @@
 {
   "test_suite": "Streaming vs Non-Streaming Performance",
-  "timestamp": "2025-10-13 07:45:55",
+  "timestamp": "2025-10-13 07:56:28",
   "summary": {
     "total_tests": 3,
     "non_streaming": {
       "success": 3,
       "failed": 0,
-      "avg_latency_ms": 54.08
+      "avg_latency_ms": 44.11
     },
     "streaming": {
       "success": 3,
       "failed": 0,
-      "avg_first_chunk_ms": 252.99,
-      "avg_total_latency_ms": 1071.18
+      "avg_first_chunk_ms": 164.47,
+      "avg_total_latency_ms": 903.14
     },
     "comparison": {
-      "streaming_faster_by_ms": -198.91,
-      "streaming_faster_percentage": -367.81
+      "streaming_faster_by_ms": -120.36,
+      "streaming_faster_percentage": -272.86
     }
   },
   "non_streaming_results": [
@@ -25,7 +25,7 @@
       "question": "What is Python in one sentence?",
       "status": "success",
       "status_code": 200,
-      "latency_ms": 21.56,
+      "latency_ms": 21.5,
       "response_length": 97,
       "tokens": 23,
       "response_preview": "English query response: What is Python in one sentence? - This is processed by Bengali NLP agent."
@@ -35,7 +35,7 @@
       "question": "Explain AI briefly.",
       "status": "success",
       "status_code": 200,
-      "latency_ms": 23.98,
+      "latency_ms": 95.31,
       "response_length": 85,
       "tokens": 17,
       "response_preview": "English query response: Explain AI briefly. - This is processed by Bengali NLP agent."
@@ -45,7 +45,7 @@
       "question": "বাংলা ভাষা কী?",
       "status": "success",
       "status_code": 200,
-      "latency_ms": 116.69,
+      "latency_ms": 15.51,
       "response_length": 83,
       "tokens": 16,
       "response_preview": "বাংলা প্রশ্নের উত্তর: বাংলা ভাষা কী? - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।"
@@ -57,8 +57,8 @@
       "question": "What is Python in one sentence?",
       "status": "success",
       "status_code": 200,
-      "first_chunk_ms": 159.68,
-      "total_latency_ms": 1312.82,
+      "first_chunk_ms": 138.7,
+      "total_latency_ms": 991.18,
       "chunks_received": 17,
       "response_length": 97,
       "response_preview": "English query response: What is Python in one sentence? - This is processed by Bengali NLP agent."
@@ -68,8 +68,8 @@
       "question": "Explain AI briefly.",
       "status": "success",
       "status_code": 200,
-      "first_chunk_ms": 410.54,
-      "total_latency_ms": 1057.66,
+      "first_chunk_ms": 152.95,
+      "total_latency_ms": 858.01,
       "chunks_received": 14,
       "response_length": 85,
       "response_preview": "English query response: Explain AI briefly. - This is processed by Bengali NLP agent."
@@ -79,8 +79,8 @@
       "question": "বাংলা ভাষা কী?",
       "status": "success",
       "status_code": 200,
-      "first_chunk_ms": 188.75,
-      "total_latency_ms": 843.06,
+      "first_chunk_ms": 201.77,
+      "total_latency_ms": 860.23,
       "chunks_received": 13,
       "response_length": 83,
       "response_preview": "বাংলা প্রশ্নের উত্তর: বাংলা ভাষা কী? - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।"

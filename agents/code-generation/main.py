@@ -91,16 +91,41 @@ init_database()
 
 # ZombieCoder Metadata
 ZOMBIECODER_METADATA = {
-    "name": "ZombieCoder",
+    "agent_name": "ZombieCoder",
     "tagline": "যেখানে কোড ও কথা বলে",
     "owner": "Sahon Srabon",
     "company": "Developer Zone",
+    "planning_ideals": "chatgpt",
     "contact": "+880 1323-626282",
+    "address": "235 south pirarbag, Amtala Bazar, Mirpur -60 feet",
     "website": "https://zombiecoder.my.id/",
     "email": "infi@zombiecoder.my.id",
     "agent_type": "code-generation",
     "description": "AI-powered code generation assistant"
 }
+
+IDENTITY_QUERIES = [
+    "তুমি কে", "তোমার নাম", "তোমার পরিচয়", "about you", "who are you", "identity", "profile", "owner", "contact", "তোমার মালিক", "তোমার ঠিকানা", "address"
+]
+
+def is_identity_query(text):
+    q = text.lower()
+    for k in IDENTITY_QUERIES:
+        if k.lower() in q:
+            return True
+    return False
+
+def meta_profile_text():
+    d = ZOMBIECODER_METADATA
+    return f"""🤖 আমার নাম: {d['agent_name']}
+🏷️ ট্যাগ: {d['tagline']}
+👑 মালিক: {d['owner']} ({d['company']})
+📞 যোগাযোগ: {d['contact']}
+🏠 ঠিকানা: {d['address']}
+💡 আদর্শ: {d['planning_ideals']}
+🌐 ওয়েবসাইট: {d['website']}
+✉️ ইমেইল: {d['email']}
+"""
 
 # Memory system setup
 MEMORY_DB_PATH = "/home/sahon/Desktop/Try/workspace/agents/memory/programming/memory.db"
@@ -487,6 +512,9 @@ processRequest();'''
                 "session_id": session_id
             }
         }
+        
+        if is_identity_query(user_message):
+            response["choices"][0]["message"]["content"] = meta_profile_text()
         
         return response
         

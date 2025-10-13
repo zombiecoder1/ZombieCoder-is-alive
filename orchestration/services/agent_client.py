@@ -247,6 +247,23 @@ class AgentClient:
         
         return status
 
+    async def get_all_agent_profiles(self) -> Dict[str, Any]:
+        """Fetch meta/profile info from all agent /api/status endpoints."""
+        profiles = {}
+        for agent_key, config in self.agents.items():
+            try:
+                host = config.get('host')
+                url = f"{host}/api/status"
+                async with httpx.AsyncClient(timeout=5.0) as client:
+                    resp = await client.get(url)
+                    if resp.status_code == 200 and resp.json().get("metadata"):
+                        profiles[agent_key] = resp.json()["metadata"]
+                    else:
+                        profiles[agent_key] = {"error": "No metadata"}
+            except Exception as e:
+                profiles[agent_key] = {"error": str(e)}
+        return profiles
+
 
 # Singleton instance
 _client = None

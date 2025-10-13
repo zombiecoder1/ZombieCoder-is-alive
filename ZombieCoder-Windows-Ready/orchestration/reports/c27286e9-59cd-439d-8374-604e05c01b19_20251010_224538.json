@@ -1,0 +1,41 @@
+{
+  "task_id": "c27286e9-59cd-439d-8374-604e05c01b19",
+  "timestamp": "2025-10-10T22:45:38.441708",
+  "user_query": "Write documentation for API",
+  "intent": {
+    "name": "documentation",
+    "confidence": 1.0,
+    "detection_method": "direct_keyword"
+  },
+  "routing": {
+    "selected_agent": "documentation",
+    "agent_url": "http://127.0.0.1:8005",
+    "was_fallback": false,
+    "routing_score": 1.0
+  },
+  "execution": {
+    "start_time": "2025-10-10T22:45:38.393427",
+    "end_time": "2025-10-10T22:45:38.441686",
+    "duration_ms": 48,
+    "success": true
+  },
+  "response": {
+    "content": "# API Documentation\n\n## Overview\nThis document describes the API functionality for: USER REQUEST: Write documentation for API\n\nTASK: Generate comprehensive API documentation including:\n- Endpoint descriptions\n- Request/Response formats\n- Authentication\n- Error codes\n- Example requests\n- Rate limiting info\n\n## Features\n- RESTful API design\n- JSON request/response format\n- Authentication and authorization\n- Error handling\n- Rate limiting\n\n## Getting Started\n1. Obtain API credentials\n2. Include authentication headers\n3. Make requests to endpoints\n4. Handle responses appropriately\n\n## Error Codes\n- 400: Bad Request\n- 401: Unauthorized\n- 403: Forbidden\n- 404: Not Found\n- 500: Internal Server Error\n\n## Support\nFor additional help, contact the development team.\n",
+    "model": "claude-instant",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "c27286e9-59cd-439d-8374-604e05c01b19",
+    "intent": "documentation",
+    "intent_confidence": 1.0,
+    "detection_method": "direct_keyword",
+    "agent_url": "http://127.0.0.1:8005",
+    "routing_score": 1.0,
+    "was_fallback": false,
+    "start_time": "2025-10-10T22:45:38.393427",
+    "end_time": "2025-10-10T22:45:38.441686",
+    "duration_ms": 48,
+    "success": true,
+    "model": "claude-instant"
+  }
+}

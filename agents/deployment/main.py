@@ -378,6 +378,39 @@ class ChatCompletionsRequest(BaseModel):
     messages: list[ChatMessage]
     stream: Optional[bool] = False
 
+ZOMBIECODER_METADATA = {
+    "agent_name": "ZombieCoder",
+    "tagline": "যেখানে কোড ও কথা বলে",
+    "owner": "Sahon Srabon",
+    "company": "Developer Zone",
+    "planning_ideals": "chatgpt",
+    "contact": "+880 1323-626282",
+    "address": "235 south pirarbag, Amtala Bazar, Mirpur -60 feet",
+    "website": "https://zombiecoder.my.id/",
+    "email": "infi@zombiecoder.my.id",
+    "agent_type": "deployment",
+    "description": "AI-powered deployment operations agent"
+}
+IDENTITY_QUERIES = [
+    "তুমি কে", "তোমার নাম", "তোমার পরিচয়", "about you", "who are you", "identity", "profile", "owner", "contact", "তোমার মালিক", "তোমার ঠিকানা", "address"
+]
+def is_identity_query(text):
+    q = text.lower()
+    for k in IDENTITY_QUERIES:
+        if k.lower() in q:
+            return True
+    return False
+def meta_profile_text():
+    d = ZOMBIECODER_METADATA
+    return f"""🤖 আমার নাম: {d['agent_name']}
+🏷️ ট্যাগ: {d['tagline']}
+👑 মালিক: {d['owner']} ({d['company']})
+📞 যোগাযোগ: {d['contact']}
+🏠 ঠিকানা: {d['address']}
+💡 আদর্শ: {d['planning_ideals']}
+🌐 ওয়েবসাইট: {d['website']}
+✉️ ইমেইল: {d['email']}"""
+
 @app.post("/v1/chat/completions")
 async def chat_completions(request: ChatCompletionsRequest, authorization: Optional[str] = Header(None), x_session_id: Optional[str] = Header(None)):
     """OpenAI-compatible chat completions endpoint"""

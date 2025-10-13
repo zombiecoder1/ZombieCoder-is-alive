@@ -2,7 +2,7 @@
 ║         🧠 ZombieCoder System Test Summary Report                ║
 ╚═══════════════════════════════════════════════════════════════════╝
 
-Test Date: 2025-10-13 07:45:55
+Test Date: 2025-10-13 07:56:28
 Test Suite Version: 1.0
 
 ═══════════════════════════════════════════════════════════════════
@@ -29,12 +29,12 @@ Test Suite Version: 1.0
 
 Smart Routing Summary:
   Tests Passed: 2/2
-  Avg Latency: 325.43ms
+  Avg Latency: 90.66ms
 
 Streaming Performance Summary:
-  Non-Streaming: 54.08ms
-  Streaming (First Chunk): 252.99ms
-  Improvement: -367.81%
+  Non-Streaming: 44.11ms
+  Streaming (First Chunk): 164.47ms
+  Improvement: -272.86%
 
 ═══════════════════════════════════════════════════════════════════
 

@@ -1,0 +1,41 @@
+{
+  "task_id": "9359c727-7cbf-4099-8f3a-d110c75ad72a",
+  "timestamp": "2025-10-10T22:33:24.669468",
+  "user_query": "How to deploy a Python app on Ubuntu server?",
+  "intent": {
+    "name": "default",
+    "confidence": 0.0,
+    "detection_method": "fallback"
+  },
+  "routing": {
+    "selected_agent": "bengali_nlp",
+    "agent_url": "http://127.0.0.1:8002",
+    "was_fallback": false,
+    "routing_score": 0.0
+  },
+  "execution": {
+    "start_time": "2025-10-10T22:33:24.592581",
+    "end_time": "2025-10-10T22:33:24.669446",
+    "duration_ms": 76,
+    "success": true
+  },
+  "response": {
+    "content": "English query response: USER REQUEST: How to deploy a Python app on Ubuntu server?\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code. - This is processed by Bengali NLP agent.",
+    "model": "gpt-3.5-turbo",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "9359c727-7cbf-4099-8f3a-d110c75ad72a",
+    "intent": "default",
+    "intent_confidence": 0.0,
+    "detection_method": "fallback",
+    "agent_url": "http://127.0.0.1:8002",
+    "routing_score": 0.0,
+    "was_fallback": false,
+    "start_time": "2025-10-10T22:33:24.592581",
+    "end_time": "2025-10-10T22:33:24.669446",
+    "duration_ms": 76,
+    "success": true,
+    "model": "gpt-3.5-turbo"
+  }
+}

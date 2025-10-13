@@ -1,0 +1,41 @@
+{
+  "task_id": "cbab0090-6615-4058-bb87-5a2cb0f1aa31",
+  "timestamp": "2025-10-10T22:33:17.807166",
+  "user_query": "ভাই, তুমি কে এবং তোমার কাজ কি বলো?",
+  "intent": {
+    "name": "bengali_conversation",
+    "confidence": 0.3497872340425532,
+    "detection_method": "bengali_chars"
+  },
+  "routing": {
+    "selected_agent": "bengali_nlp",
+    "agent_url": "http://127.0.0.1:8002",
+    "was_fallback": false,
+    "routing_score": 0.3497872340425532
+  },
+  "execution": {
+    "start_time": "2025-10-10T22:33:17.736656",
+    "end_time": "2025-10-10T22:33:17.807148",
+    "duration_ms": 70,
+    "success": true
+  },
+  "response": {
+    "content": "বাংলা প্রশ্নের উত্তর: USER REQUEST: ভাই, তুমি কে এবং তোমার কাজ কি বলো?\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code. - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।",
+    "model": "gpt-3.5-turbo",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "cbab0090-6615-4058-bb87-5a2cb0f1aa31",
+    "intent": "bengali_conversation",
+    "intent_confidence": 0.3497872340425532,
+    "detection_method": "bengali_chars",
+    "agent_url": "http://127.0.0.1:8002",
+    "routing_score": 0.3497872340425532,
+    "was_fallback": false,
+    "start_time": "2025-10-10T22:33:17.736656",
+    "end_time": "2025-10-10T22:33:17.807148",
+    "duration_ms": 70,
+    "success": true,
+    "model": "gpt-3.5-turbo"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "0c9a9121-2852-4e94-9888-5901f8de9c34",
+  "timestamp": "2025-10-08T09:01:42.309158",
+  "user_query": "আমি বাংলায় কথা বলি",
+  "intent": {
+    "name": "bengali_conversation",
+    "confidence": 0.43999999999999995,
+    "detection_method": "bengali_chars"
+  },
+  "routing": {
+    "selected_agent": "bengali_nlp",
+    "agent_url": "http://127.0.0.1:8002",
+    "was_fallback": false,
+    "routing_score": 0.43999999999999995
+  },
+  "execution": {
+    "start_time": "2025-10-08T09:01:42.108007",
+    "end_time": "2025-10-08T09:01:42.309129",
+    "duration_ms": 201,
+    "success": true
+  },
+  "response": {
+    "content": "বাংলা প্রশ্নের উত্তর: USER REQUEST: আমি বাংলায় কথা বলি\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code. - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।",
+    "model": "gpt-3.5-turbo",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "0c9a9121-2852-4e94-9888-5901f8de9c34",
+    "intent": "bengali_conversation",
+    "intent_confidence": 0.43999999999999995,
+    "detection_method": "bengali_chars",
+    "agent_url": "http://127.0.0.1:8002",
+    "routing_score": 0.43999999999999995,
+    "was_fallback": false,
+    "start_time": "2025-10-08T09:01:42.108007",
+    "end_time": "2025-10-08T09:01:42.309129",
+    "duration_ms": 201,
+    "success": true,
+    "model": "gpt-3.5-turbo"
+  }
+}

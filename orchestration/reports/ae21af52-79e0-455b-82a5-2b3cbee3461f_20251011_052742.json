@@ -1,0 +1,41 @@
+{
+  "task_id": "ae21af52-79e0-455b-82a5-2b3cbee3461f",
+  "timestamp": "2025-10-11T05:27:42.024370",
+  "user_query": "পাইথনে একটি ফাংশন লিখুন যা ১ থেকে ১০ পর্যন্ত সংখ্যাগুলোর যোগফল বের করবে।",
+  "intent": {
+    "name": "bengali_conversation",
+    "confidence": 1.0,
+    "detection_method": "bengali_chars/keyword"
+  },
+  "routing": {
+    "selected_agent": "bengali_nlp",
+    "agent_url": "http://127.0.0.1:8002",
+    "was_fallback": false,
+    "routing_score": 1.0
+  },
+  "execution": {
+    "start_time": "2025-10-11T05:27:41.919922",
+    "end_time": "2025-10-11T05:27:42.024344",
+    "duration_ms": 104,
+    "success": true
+  },
+  "response": {
+    "content": "বাংলা প্রশ্নের উত্তর: USER REQUEST: পাইথনে একটি ফাংশন লিখুন যা ১ থেকে ১০ পর্যন্ত সংখ্যাগুলোর যোগফল বের করবে।\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code. - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।",
+    "model": "gpt-3.5-turbo",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "ae21af52-79e0-455b-82a5-2b3cbee3461f",
+    "intent": "bengali_conversation",
+    "intent_confidence": 1.0,
+    "detection_method": "bengali_chars/keyword",
+    "agent_url": "http://127.0.0.1:8002",
+    "routing_score": 1.0,
+    "was_fallback": false,
+    "start_time": "2025-10-11T05:27:41.919922",
+    "end_time": "2025-10-11T05:27:42.024344",
+    "duration_ms": 104,
+    "success": true,
+    "model": "gpt-3.5-turbo"
+  }
+}

@@ -80,51 +80,72 @@ class IntentClassifier:
     
     def classify(self, query: str) -> Tuple[str, str, float, Dict]:
         """
-        Classify user query to detect intent
-        
+        Classify user query to detect intent (Content-first approach)
         Returns:
-            Tuple of (intent_name, agent_route, confidence_score, metadata)
+            intent_name, agent_route, confidence_score, metadata
         """
-        query = query.strip()
+        query = query.strip().lower()
         
-        # Check for Bengali characters first (high priority)
-        if self.settings.get('detect_bengali_chars', True):
-            if self.detect_bengali_chars(query):
-                logger.info(f"Detected Bengali characters in query")
-                # Find Bengali-specific intents first
-                for intent_name, intent_data in self.intents.items():
-                    if 'bengali' in intent_name.lower():
-                        score = self.calculate_intent_score(query, intent_data)
-                        if score > 0.3:  # Lower threshold for Bengali
-                            return (
-                                intent_name,
-                                intent_data['route'],
-                                score,
-                                {
-                                    'detection_method': 'bengali_chars',
-                                    'priority': intent_data.get('priority', 5)
-                                }
-                            )
+        # FIRST: Check for content-based intents (highest priority)
+        # Fine-tuned keyword rule table (ordered by importance and specificity)
+        direct_table = [
+            # Code Generation (highest priority for coding tasks)
+            (['write code','generate code','build a class','function','make api','generate function','create function','write function','build function','কোড','ফাংশন','প্রোগ্রাম','স্ক্রিপ্ট','লিখো','তৈরি করো','বানাও','ফাংশন লিখো','কোড লিখো','প্রোগ্রাম লিখো'], 'code_generation'),
+            
+            # Code Review (high priority for analysis tasks)
+            (['review','improve','check for bugs','security','optimize','analyze','debug','inspect','audit','fix','refactor','পরীক্ষা করো','বাগ','ত্রুটি','সমস্যা','ভুল','ঠিক করো','সুন্দর করো'], 'code_review'),
+            
+            # Documentation (medium-high priority for writing tasks)
+            (['document','documentation','readme','user guide','api docs','explain','describe','manual','tutorial','guide','ডকুমেন্ট','ব্যাখ্যা','বর্ণনা','ম্যানুয়াল','গাইড'], 'documentation'),
+            
+            # Testing (high priority for testing tasks)
+            (['test','pytest','unit test','integration test','coverage','assertion','validate','verify','check','টেস্ট','পরীক্ষা','যাচাই','চেক'], 'testing'),
+            
+            # Deployment (medium priority for infrastructure tasks)
+            (['deploy','deployment','server','docker','kubernetes','ci/cd','cloud','infrastructure','hosting','publish','ডিপ্লয়','সার্ভার','হোস্টিং','পাবলিশ'], 'deployment'),
+        ]
         
-        # Calculate scores for all intents
+        for keywords, agent in direct_table:
+            for keyword in keywords:
+                if keyword in query:
+                    # Find real intent name
+                    intent_name = None
+                    for config_intent, config_data in self.intents.items():
+                        if config_data.get('route') == agent:
+                            intent_name = config_intent
+                            break
+                    return (
+                        intent_name or agent, agent, 1.0,
+                        {
+                            'detection_method': 'content_keyword',
+                            'reason': keyword,
+                            'priority': 'content_first'
+                        }
+                    )
+        
+        # SECOND: Bengali detection (only if no content intent found)
+        if self.settings.get('detect_bengali_chars', True) and self.detect_bengali_chars(query):
+            # find bengali_* intents first
+            for intent_name, intent_data in self.intents.items():
+                if 'bengali' in intent_name.lower():
+                    return (
+                        intent_name, intent_data['route'], 0.8,  # Lower confidence
+                        {
+                            'detection_method': 'bengali_chars_fallback',
+                            'priority': intent_data.get('priority', 10)
+                        }
+                    )
+        # fuzzy+priority fallback (as before)
         intent_scores = []
         for intent_name, intent_data in self.intents.items():
             score = self.calculate_intent_score(query, intent_data)
             intent_scores.append((intent_name, intent_data, score))
-        
-        # Sort by score
         intent_scores.sort(key=lambda x: x[2], reverse=True)
-        
-        # Get minimum similarity threshold
         min_similarity = self.settings.get('min_similarity', 0.6)
-        
-        # Return best match if above threshold
         if intent_scores and intent_scores[0][2] >= min_similarity:
             intent_name, intent_data, score = intent_scores[0]
             return (
-                intent_name,
-                intent_data['route'],
-                score,
+                intent_name, intent_data['route'], score,
                 {
                     'detection_method': 'fuzzy_match',
                     'priority': intent_data.get('priority', 5),
@@ -134,15 +155,9 @@ class IntentClassifier:
                     ]
                 }
             )
-        
-        # Fallback to default agent
         fallback_agent = self.settings.get('fallback_agent', 'bengali_nlp')
-        logger.warning(f"No confident intent match, using fallback: {fallback_agent}")
-        
         return (
-            'default',
-            fallback_agent,
-            0.0,
+            'default', fallback_agent, 0.0,
             {
                 'detection_method': 'fallback',
                 'reason': 'no_confident_match',

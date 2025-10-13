@@ -1,0 +1,41 @@
+{
+  "task_id": "f4c8af58-2464-4f8d-963b-852289f8dcdb",
+  "timestamp": "2025-10-11T05:27:36.192468",
+  "user_query": "আমার একটি নতুন কোড জেনারেশন টাস্ক আছে, আপনি শুরু করতে পারেন কি?",
+  "intent": {
+    "name": "bengali_conversation",
+    "confidence": 1.0,
+    "detection_method": "bengali_chars/keyword"
+  },
+  "routing": {
+    "selected_agent": "bengali_nlp",
+    "agent_url": "http://127.0.0.1:8002",
+    "was_fallback": false,
+    "routing_score": 1.0
+  },
+  "execution": {
+    "start_time": "2025-10-11T05:27:36.109755",
+    "end_time": "2025-10-11T05:27:36.192437",
+    "duration_ms": 82,
+    "success": true
+  },
+  "response": {
+    "content": "বাংলা প্রশ্নের উত্তর: USER REQUEST: আমার একটি নতুন কোড জেনারেশন টাস্ক আছে, আপনি শুরু করতে পারেন কি?\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code. - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।",
+    "model": "gpt-3.5-turbo",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "f4c8af58-2464-4f8d-963b-852289f8dcdb",
+    "intent": "bengali_conversation",
+    "intent_confidence": 1.0,
+    "detection_method": "bengali_chars/keyword",
+    "agent_url": "http://127.0.0.1:8002",
+    "routing_score": 1.0,
+    "was_fallback": false,
+    "start_time": "2025-10-11T05:27:36.109755",
+    "end_time": "2025-10-11T05:27:36.192437",
+    "duration_ms": 82,
+    "success": true,
+    "model": "gpt-3.5-turbo"
+  }
+}

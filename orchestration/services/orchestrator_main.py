@@ -270,6 +270,15 @@ async def get_agents():
     }
 
 
+# Agents meta-profile central registry endpoint
+@app.get("/profiles")
+async def get_agent_profiles():
+    """Get meta/profile info of all configured agents (central registry)"""
+    agent_client = get_agent_client()
+    profiles = await agent_client.get_all_agent_profiles()
+    return {"profiles": profiles, "total": len(profiles)}
+
+
 # Intents list endpoint
 @app.get("/intents")
 async def get_intents():

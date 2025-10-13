@@ -1,0 +1,175 @@
+# Intent Classification Configuration
+# Maps user intents to agents with examples and priorities
+
+intents:
+  # Bengali NLP Intents
+  bengali_conversation:
+    description: "বাংলা ভাষায় সাধারণ কথোপকথন"
+    examples:
+      - "আসসালামু আলাইকুম"
+      - "তুমি কেমন আছো"
+      - "আমার নাম কি"
+      - "বাংলায় বলো"
+    route: bengali_nlp
+    priority: 10
+    
+  bengali_translation:
+    description: "Translation to/from Bengali"
+    examples:
+      - "বাংলায় অনুবাদ করো"
+      - "translate to bangla"
+      - "এটাকে ইংরেজিতে বলো"
+    route: bengali_nlp
+    priority: 10
+
+  # Code Generation Intents
+  code_generation:
+    description: "Generate new code, functions, classes"
+    examples:
+      - "create a function"
+      - "generate code"
+      - "write a python script"
+      - "make a REST API"
+      - "build a class"
+      - "একটি ফাংশন তৈরি করো"
+    route: code_generation
+    priority: 9
+    
+  api_development:
+    description: "API and backend development"
+    examples:
+      - "create REST API"
+      - "build Express app"
+      - "make FastAPI endpoint"
+      - "generate API routes"
+    route: code_generation
+    priority: 9
+
+  # Code Review Intents
+  code_review:
+    description: "Code review for bugs, security, optimization"
+    examples:
+      - "review this code"
+      - "check for bugs"
+      - "find security issues"
+      - "optimize this function"
+      - "analyze code quality"
+      - "কোড পরীক্ষা করো"
+    route: code_review
+    priority: 10
+    
+  bug_detection:
+    description: "Find and fix bugs"
+    examples:
+      - "find bug"
+      - "why is this not working"
+      - "debug this code"
+      - "fix error"
+    route: code_review
+    priority: 11
+
+  # Documentation Intents
+  documentation:
+    description: "Generate documentation, README, guides"
+    examples:
+      - "write documentation"
+      - "create README"
+      - "generate API docs"
+      - "write user guide"
+      - "explain this code"
+      - "ডকুমেন্টেশন লেখো"
+    route: documentation
+    priority: 10
+    
+  readme_generation:
+    description: "README file generation"
+    examples:
+      - "write README"
+      - "create README.md"
+      - "generate project documentation"
+    route: documentation
+    priority: 11
+
+  # Testing Intents
+  test_generation:
+    description: "Generate unit tests, test cases"
+    examples:
+      - "write unit test"
+      - "create test cases"
+      - "generate pytest"
+      - "test this function"
+      - "write integration test"
+      - "টেস্ট লেখো"
+    route: testing
+    priority: 11
+    
+  test_coverage:
+    description: "Test coverage and validation"
+    examples:
+      - "test coverage"
+      - "validate this code"
+      - "write test assertions"
+    route: testing
+    priority: 10
+
+  # Deployment Intents
+  deployment_config:
+    description: "Deployment configuration and setup"
+    examples:
+      - "deploy to production"
+      - "create docker file"
+      - "kubernetes config"
+      - "setup CI/CD"
+      - "generate dockerfile"
+      - "ডিপ্লয় করো"
+    route: deployment
+    priority: 10
+    
+  infrastructure:
+    description: "Infrastructure as code"
+    examples:
+      - "terraform config"
+      - "nginx setup"
+      - "server configuration"
+      - "cloud deployment"
+    route: deployment
+    priority: 9
+
+  # Default/General Intents
+  general_qa:
+    description: "General questions and answers"
+    examples:
+      - "what is"
+      - "how to"
+      - "explain"
+      - "tell me about"
+    route: bengali_nlp
+    priority: 5
+    
+  help:
+    description: "Help and assistance"
+    examples:
+      - "help"
+      - "how does this work"
+      - "what can you do"
+    route: bengali_nlp
+    priority: 5
+
+# Intent classification settings
+settings:
+  # Minimum similarity score for intent match (0-1)
+  min_similarity: 0.6
+  
+  # Use fuzzy matching for intent detection
+  fuzzy_match: true
+  
+  # Fallback agent if no intent matches
+  fallback_agent: bengali_nlp
+  
+  # Enable Bengali character detection
+  detect_bengali_chars: true
+  
+  # Cache intent classifications
+  cache_intents: true
+  cache_ttl: 3600
+

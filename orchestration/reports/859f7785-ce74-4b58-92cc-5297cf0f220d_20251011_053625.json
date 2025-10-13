@@ -1,0 +1,41 @@
+{
+  "task_id": "859f7785-ce74-4b58-92cc-5297cf0f220d",
+  "timestamp": "2025-10-11T05:36:25.945324",
+  "user_query": "আমার একটি নতুন কোড জেনারেশন টাস্ক আছে, আপনি শুরু করতে পারেন কি?",
+  "intent": {
+    "name": "code_generation",
+    "confidence": 1.0,
+    "detection_method": "content_keyword"
+  },
+  "routing": {
+    "selected_agent": "code_generation",
+    "agent_url": "http://127.0.0.1:8003",
+    "was_fallback": false,
+    "routing_score": 1.0
+  },
+  "execution": {
+    "start_time": "2025-10-11T05:36:25.779984",
+    "end_time": "2025-10-11T05:36:25.945301",
+    "duration_ms": 165,
+    "success": true
+  },
+  "response": {
+    "content": "Here's the generated code:\n\n```javascript\n# Generated Python code for: USER REQUEST: আমার একটি নতুন কোড জেনারেশন টাস্ক আছে, আপনি শুরু করতে পারেন কি?\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code.\ndef process_request():\n    \"\"\"Process the given request\"\"\"\n    print(\"Processing request...\")\n    print(f\"Input: USER REQUEST: আমার একটি নতুন কোড জেনারেশন টাস্ক আছে, আপনি শুরু করতে পারেন কি?\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code.\")\n    \n    # Add your logic here\n    result = \"Processing completed\"\n    return result\n\nif __name__ == \"__main__\":\n    result = process_request()\n    print(result)\n```\n\nThis code was generated based on your request: USER REQUEST: আমার একটি নতুন কোড জেনারেশন টাস্ক আছে, আপনি শুরু করতে পারেন কি?\n\n\n\nTASK: Generate production-ready code based on the user's request.\nInclude:\n- Clear comments\n- Error handling\n- Best practices\n- Example usage\n\nPlease provide clean, well-structured code.",
+    "model": "codex",
+    "tokens": {}
+  },
+  "metadata": {
+    "task_id": "859f7785-ce74-4b58-92cc-5297cf0f220d",
+    "intent": "code_generation",
+    "intent_confidence": 1.0,
+    "detection_method": "content_keyword",
+    "agent_url": "http://127.0.0.1:8003",
+    "routing_score": 1.0,
+    "was_fallback": false,
+    "start_time": "2025-10-11T05:36:25.779984",
+    "end_time": "2025-10-11T05:36:25.945301",
+    "duration_ms": 165,
+    "success": true,
+    "model": "codex"
+  }
+}

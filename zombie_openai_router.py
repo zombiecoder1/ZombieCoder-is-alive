@@ -21,6 +21,7 @@ import uvicorn
 from optimized_cache_warmup import cache_warmup as cache_manager
 from async_task_queue import task_queue_manager, TaskPriority, TaskStatus
 from connection_pool_monitor import connection_monitor
+from user_rate_limiter import user_rate_limiter
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -37,17 +38,22 @@ AGENTS = {
     "voice_processor": {"url": "http://127.0.0.1:8014", "name": "Voice Processor", "type": "audio"}
 }
 
-# OpenAI-compatible Models - Fixed routing
+# OpenAI-compatible Models - Fine-tuned routing with dedicated model IDs
 OPENAI_MODELS = {
-    "gpt-3.5-turbo": "bengali_nlp",  # Keep for Bengali queries
-    "gpt-4": "code_review",          # Fixed: Code review tasks
-    "gpt-4-turbo": "testing",        # Fixed: Testing tasks
-    "codex": "code_generation",      # Keep: Code generation
-    "davinci-codex": "deployment",   # Fixed: Deployment tasks
-    "claude-instant": "documentation", # Keep: Documentation
-    "claude": "documentation",       # Keep: Documentation
-    "tts-1": "voice_processor",      # Keep: Voice processing
-    "whisper-1": "voice_processor"   # Keep: Voice processing
+    "gpt-3.5-turbo": "bengali_nlp",      # Keep for Bengali queries
+    "gpt-4": "code_review",              # Fixed: Code review tasks
+    "gpt-4-turbo": "testing",            # Fixed: Testing tasks
+    "codex": "code_generation",          # Keep: Code generation
+    "local-code-gen": "code_generation", # NEW: Dedicated code generation model
+    "local-code-review": "code_review",  # NEW: Dedicated code review model
+    "local-testing": "testing",          # NEW: Dedicated testing model
+    "local-docs": "documentation",       # NEW: Dedicated documentation model
+    "local-deploy": "deployment",        # NEW: Dedicated deployment model
+    "davinci-codex": "deployment",       # Fixed: Deployment tasks
+    "claude-instant": "documentation",   # Keep: Documentation
+    "claude": "documentation",           # Keep: Documentation
+    "tts-1": "voice_processor",          # Keep: Voice processing
+    "whisper-1": "voice_processor"       # Keep: Voice processing
 }
 
 app = FastAPI(
@@ -70,6 +76,30 @@ app.add_middleware(
 async def startup_event():
     """Initialize optimization systems on startup"""
     logger.info("🚀 Starting ZombieCoder Gateway with Live Streaming Support...")
+    
+    # Start user rate limiter
+    await user_rate_limiter.start_cleanup()
+    logger.info("✅ User rate limiter started")
+    
+    # Load personal user configuration
+    try:
+        from personal_user_config import PERSONAL_USER_CONFIG, ALTERNATIVE_KEYS
+        
+        # Add main personal user
+        success = user_rate_limiter.add_user(PERSONAL_USER_CONFIG)
+        if success:
+            logger.info(f"✅ Personal user loaded: {PERSONAL_USER_CONFIG['user_id']}")
+        
+        # Add alternative keys
+        for tool, api_key in ALTERNATIVE_KEYS.items():
+            config = PERSONAL_USER_CONFIG.copy()
+            config["user_id"] = f"sahon_{tool}"
+            config["api_key"] = api_key
+            user_rate_limiter.add_user(config)
+        
+        logger.info("✅ Personal user configurations loaded")
+    except Exception as e:
+        logger.warning(f"⚠️ Failed to load personal user config: {str(e)}")
     
     # Start connection pool monitoring
     await connection_monitor.start_monitoring()
@@ -95,6 +125,10 @@ async def startup_event():
 async def shutdown_event():
     """Cleanup optimization systems on shutdown"""
     logger.info("🛑 Shutting down ZombieCoder Gateway...")
+    
+    # Stop user rate limiter
+    await user_rate_limiter.stop_cleanup()
+    logger.info("✅ User rate limiter stopped")
     
     # Stop task queue workers
     await task_queue_manager.stop_workers()
@@ -129,53 +163,54 @@ class AudioSpeechRequest(BaseModel):
     speed: float = 1.0
 
 async def route_to_agent(model: str, messages: List[ChatMessage]) -> tuple[str, str]:
-    """Route request to appropriate agent based on model and content - IMPROVED"""
+    """Route request to appropriate agent based on model and content - FINE-TUNED"""
+    
+    # Priority 1: Model-based routing (highest priority for dedicated models)
+    if model in OPENAI_MODELS:
+        agent_key = OPENAI_MODELS[model]
+        return agent_key, AGENTS[agent_key]["url"]
     
     # Get content for analysis
     content = " ".join([msg.content for msg in messages if msg.role == "user"])
     content_lower = content.lower()
     
-    # Priority 1: Content-based routing (most specific first)
+    # Priority 2: Content-based routing (fallback for generic models)
     
-    # Bengali language detection (highest priority for Bengali content)
-    bengali_chars = "আইউএকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহড়ঢ়য়ৎ"
-    if any(char in content for char in bengali_chars):
-        return "bengali_nlp", AGENTS["bengali_nlp"]["url"]
+    # Code generation keywords (highest priority for coding tasks)
+    code_keywords = ["write code", "generate code", "create function", "write function", "build function", "make api", "build a class", "function", "code", "program", "script", "algorithm", "কোড", "ফাংশন", "প্রোগ্রাম", "স্ক্রিপ্ট", "লিখো", "তৈরি করো", "বানাও"]
+    if any(keyword in content_lower for keyword in code_keywords):
+        return "code_generation", AGENTS["code_generation"]["url"]
     
-    # Review keywords (high priority)
-    review_keywords = ["review", "check", "analyze", "security", "bug", "error", "fix", "improve", "optimize"]
+    # Review keywords (high priority for analysis tasks)
+    review_keywords = ["review", "check", "analyze", "security", "bug", "error", "fix", "improve", "optimize", "debug", "inspect", "audit", "refactor", "পরীক্ষা করো", "বাগ", "ত্রুটি", "সমস্যা", "ভুল", "ঠিক করো"]
     if any(keyword in content_lower for keyword in review_keywords):
         return "code_review", AGENTS["code_review"]["url"]
     
-    # Testing keywords (high priority)
-    test_keywords = ["test", "unit test", "pytest", "assert", "mock", "coverage", "testing", "spec", "validate"]
+    # Testing keywords (high priority for testing tasks)
+    test_keywords = ["test", "unit test", "pytest", "assert", "mock", "coverage", "testing", "spec", "validate", "verify", "check", "টেস্ট", "পরীক্ষা", "যাচাই", "চেক"]
     if any(keyword in content_lower for keyword in test_keywords):
         return "testing", AGENTS["testing"]["url"]
     
-    # Deployment keywords (high priority)
-    deploy_keywords = ["deploy", "docker", "kubernetes", "server", "production", "infrastructure", "container", "ci/cd", "pipeline"]
+    # Deployment keywords (high priority for infrastructure tasks)
+    deploy_keywords = ["deploy", "docker", "kubernetes", "server", "production", "infrastructure", "container", "ci/cd", "pipeline", "hosting", "publish", "ডিপ্লয়", "সার্ভার", "হোস্টিং", "পাবলিশ"]
     if any(keyword in content_lower for keyword in deploy_keywords):
         return "deployment", AGENTS["deployment"]["url"]
     
-    # Documentation keywords (medium priority)
-    doc_keywords = ["documentation", "doc", "readme", "api", "guide", "manual", "tutorial", "explain", "describe"]
+    # Documentation keywords (medium priority for writing tasks)
+    doc_keywords = ["documentation", "doc", "readme", "api", "guide", "manual", "tutorial", "explain", "describe", "document", "user guide", "api docs", "ডকুমেন্ট", "ব্যাখ্যা", "বর্ণনা", "ম্যানুয়াল", "গাইড"]
     if any(keyword in content_lower for keyword in doc_keywords):
         return "documentation", AGENTS["documentation"]["url"]
-    
-    # Code generation keywords (medium priority)
-    code_keywords = ["create", "generate", "write", "build", "function", "class", "def", "import", "code", "program", "script", "algorithm"]
-    if any(keyword in content_lower for keyword in code_keywords):
-        return "code_generation", AGENTS["code_generation"]["url"]
     
     # Voice/Audio keywords (low priority)
     audio_keywords = ["speech", "audio", "voice", "sound", "tts", "text-to-speech", "speak"]
     if any(keyword in content_lower for keyword in audio_keywords):
         return "voice_processor", AGENTS["voice_processor"]["url"]
     
-    # Priority 2: Model-based routing (fallback)
-    if model in OPENAI_MODELS:
-        agent_key = OPENAI_MODELS[model]
-        return agent_key, AGENTS[agent_key]["url"]
+    # Bengali language detection (fallback for Bengali content)
+    bengali_count = sum(1 for ch in content if '\u0980' <= ch <= '\u09FF')
+    alpha_count = sum(1 for ch in content if ch.isalpha())
+    if bengali_count >= 3 or (alpha_count > 0 and (bengali_count / alpha_count) > 0.3):
+        return "bengali_nlp", AGENTS["bengali_nlp"]["url"]
     
     # Priority 3: Default fallback (changed from bengali_nlp to code_generation)
     return "code_generation", AGENTS["code_generation"]["url"]
@@ -342,6 +377,25 @@ async def chat_completions(
         if not authorization or not authorization.startswith("Bearer "):
             raise HTTPException(status_code=401, detail="Invalid authorization header")
         
+        # Extract API key and validate rate limits
+        api_key = authorization.replace("Bearer ", "")
+        
+        # Calculate estimated tokens for this request
+        estimated_tokens = sum(len(msg.content.split()) for msg in request.messages) * 1.3  # Rough estimation
+        estimated_tokens = int(estimated_tokens) + (request.max_tokens or 1000)
+        
+        # Validate request against rate limits
+        validation_result = await user_rate_limiter.validate_request(api_key, estimated_tokens)
+        if not validation_result["valid"]:
+            logger.warning(f"🚫 Rate limit exceeded: {validation_result['error']}")
+            raise HTTPException(
+                status_code=429, 
+                detail={
+                    "error": validation_result["error"],
+                    "error_code": validation_result.get("error_code", "RATE_LIMIT_EXCEEDED")
+                }
+            )
+        
         # Route to appropriate agent
         agent_key, agent_url = await route_to_agent(request.model, request.messages)
         
@@ -421,6 +475,10 @@ async def chat_completions(
             agent_response["meta"]["cached"] = False
             agent_response["meta"]["cache_hit"] = False
             
+            # Record token usage
+            actual_tokens = agent_response.get("usage", {}).get("total_tokens", estimated_tokens)
+            await user_rate_limiter.record_usage(api_key, actual_tokens)
+            
             return agent_response
         
     except HTTPException:
@@ -428,6 +486,18 @@ async def chat_completions(
     except Exception as e:
         logger.error(f"Gateway error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/v1/chat/stream")
+async def chat_stream(request: Request):
+    """Placeholder for live streaming endpoint.
+    Returns a simple JSON response for now so clients probing /v1/chat/stream
+    do not receive 404. This can be expanded into SSE or WebSocket streaming.
+    """
+    # If client disconnects early, FastAPI will raise; this is a lightweight guard.
+    if await request.is_disconnected():
+        return {"status": "disconnected"}
+    return {"status": "ok", "message": "Streaming endpoint placeholder active."}
 
 @app.post("/v1/audio/speech")
 async def audio_speech(
@@ -516,6 +586,14 @@ async def health_check():
     }
     
     return health_status
+
+@app.get("/usage/{api_key}")
+async def get_usage_stats(api_key: str):
+    """Get usage statistics for a user"""
+    stats = user_rate_limiter.get_usage_stats(api_key)
+    if not stats:
+        raise HTTPException(status_code=404, detail="User not found")
+    return stats
 
 @app.get("/monitoring/cache")
 async def get_cache_stats():
