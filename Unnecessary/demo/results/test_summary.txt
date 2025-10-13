@@ -1,0 +1,48 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║         🧠 ZombieCoder System Test Summary Report                ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+Test Date: 2025-10-13 07:45:55
+Test Suite Version: 1.0
+
+═══════════════════════════════════════════════════════════════════
+
+📊 Service Status:
+  ✅ Gateway (8001): true
+  ✅ Dashboard (8200): true
+  ✅ Bengali NLP (8002): true
+
+📁 Generated Reports:
+  ✅ Smart Routing: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/results/system_full_report.json
+  ✅ Streaming Performance: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/results/stream_vs_nonstream_report.json
+
+📋 Log Files:
+  - Gateway: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/logs/gateway.log
+  - Dashboard: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/logs/dashboard.log
+  - Bengali NLP: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/logs/bengali_nlp.log
+  - Smart Routing Test: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/logs/smart_routing_test.log
+  - Streaming Test: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/logs/streaming_test.log
+
+═══════════════════════════════════════════════════════════════════
+
+🔍 Quick Results:
+
+Smart Routing Summary:
+  Tests Passed: 2/2
+  Avg Latency: 325.43ms
+
+Streaming Performance Summary:
+  Non-Streaming: 54.08ms
+  Streaming (First Chunk): 252.99ms
+  Improvement: -367.81%
+
+═══════════════════════════════════════════════════════════════════
+
+✅ All tests completed successfully!
+
+Access results:
+  - Summary: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/results/test_summary.txt
+  - Full Reports: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/results/*.json
+  - Logs: /home/sahon/Desktop/Open-AI-Gateway/Unnecessary/demo/logs/*.log
+
+═══════════════════════════════════════════════════════════════════

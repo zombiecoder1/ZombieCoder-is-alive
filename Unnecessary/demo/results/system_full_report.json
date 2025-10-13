@@ -1,0 +1,111 @@
+{
+  "test_suite": "ZombieCoder Smart Routing Test",
+  "timestamp": "2025-10-13 07:45:45",
+  "summary": {
+    "total_services": 3,
+    "healthy_services": 3,
+    "total_tests": 2,
+    "passed_tests": 2,
+    "failed_tests": 0,
+    "avg_latency_ms": 325.43
+  },
+  "health_checks": [
+    {
+      "service": "gateway",
+      "port": 8001,
+      "status": "healthy",
+      "latency_ms": 1605.04,
+      "response": {
+        "status": "healthy",
+        "gateway": "zombiecoder",
+        "timestamp": 1760319943.3228707,
+        "bengali_nlp": "healthy",
+        "code_generation": "unreachable",
+        "code_review": "unreachable",
+        "documentation": "unreachable",
+        "testing": "unreachable",
+        "deployment": "unreachable",
+        "voice_processor": "unreachable",
+        "optimizations": {
+          "cache": {
+            "active": true,
+            "hit_rate": "0.0%",
+            "cache_size": 0
+          },
+          "task_queue": {
+            "active": true,
+            "total_tasks": {
+              "pending": 3,
+              "processing": 0,
+              "completed": 0,
+              "failed": 0
+            },
+            "active_workers": 0
+          },
+          "connection_pool": {
+            "active": true,
+            "health_score": 85,
+            "status": "good"
+          },
+          "streaming": {
+            "supported": true,
+            "live_streaming": true
+          }
+        }
+      }
+    },
+    {
+      "service": "dashboard",
+      "port": 8200,
+      "status": "healthy",
+      "latency_ms": 8.68,
+      "response": {
+        "message": "ZombieCoder Advanced Monitor API",
+        "version": "2.0",
+        "endpoints": {
+          "dashboard": "/monitor",
+          "data": "/monitor/data",
+          "admin_report": "/monitor/admin-report",
+          "chat": "/monitor/chat (POST)",
+          "export": "/monitor/export"
+        }
+      }
+    },
+    {
+      "service": "bengali_nlp",
+      "port": 8002,
+      "status": "healthy",
+      "latency_ms": 4.11,
+      "response": {
+        "status": "healthy",
+        "service": "bengali-nlp",
+        "timestamp": "2024-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "routing_tests": [
+    {
+      "agent": "gateway",
+      "url": "http://127.0.0.1:8001/v1/chat/completions",
+      "question": "What is Python?",
+      "status_code": 200,
+      "status": "success",
+      "latency_ms": 366.41,
+      "routed_to": "bengali_nlp",
+      "response": "English query response: What is Python? - This is processed by Bengali NLP agent.",
+      "response_length": 81,
+      "model": "gpt-3.5-turbo"
+    },
+    {
+      "agent": "dashboard",
+      "url": "http://127.0.0.1:8200/monitor/chat",
+      "question": "আমি কে?",
+      "status_code": 200,
+      "status": "success",
+      "latency_ms": 284.44,
+      "response": "বাংলা প্রশ্নের উত্তর: আমি কে? - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।",
+      "model": "gpt-3.5-turbo",
+      "source": "local_gateway"
+    }
+  ]
+}

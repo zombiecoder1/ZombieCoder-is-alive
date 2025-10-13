@@ -1,0 +1,89 @@
+{
+  "test_suite": "Streaming vs Non-Streaming Performance",
+  "timestamp": "2025-10-13 07:45:55",
+  "summary": {
+    "total_tests": 3,
+    "non_streaming": {
+      "success": 3,
+      "failed": 0,
+      "avg_latency_ms": 54.08
+    },
+    "streaming": {
+      "success": 3,
+      "failed": 0,
+      "avg_first_chunk_ms": 252.99,
+      "avg_total_latency_ms": 1071.18
+    },
+    "comparison": {
+      "streaming_faster_by_ms": -198.91,
+      "streaming_faster_percentage": -367.81
+    }
+  },
+  "non_streaming_results": [
+    {
+      "mode": "non-streaming",
+      "question": "What is Python in one sentence?",
+      "status": "success",
+      "status_code": 200,
+      "latency_ms": 21.56,
+      "response_length": 97,
+      "tokens": 23,
+      "response_preview": "English query response: What is Python in one sentence? - This is processed by Bengali NLP agent."
+    },
+    {
+      "mode": "non-streaming",
+      "question": "Explain AI briefly.",
+      "status": "success",
+      "status_code": 200,
+      "latency_ms": 23.98,
+      "response_length": 85,
+      "tokens": 17,
+      "response_preview": "English query response: Explain AI briefly. - This is processed by Bengali NLP agent."
+    },
+    {
+      "mode": "non-streaming",
+      "question": "বাংলা ভাষা কী?",
+      "status": "success",
+      "status_code": 200,
+      "latency_ms": 116.69,
+      "response_length": 83,
+      "tokens": 16,
+      "response_preview": "বাংলা প্রশ্নের উত্তর: বাংলা ভাষা কী? - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।"
+    }
+  ],
+  "streaming_results": [
+    {
+      "mode": "streaming",
+      "question": "What is Python in one sentence?",
+      "status": "success",
+      "status_code": 200,
+      "first_chunk_ms": 159.68,
+      "total_latency_ms": 1312.82,
+      "chunks_received": 17,
+      "response_length": 97,
+      "response_preview": "English query response: What is Python in one sentence? - This is processed by Bengali NLP agent."
+    },
+    {
+      "mode": "streaming",
+      "question": "Explain AI briefly.",
+      "status": "success",
+      "status_code": 200,
+      "first_chunk_ms": 410.54,
+      "total_latency_ms": 1057.66,
+      "chunks_received": 14,
+      "response_length": 85,
+      "response_preview": "English query response: Explain AI briefly. - This is processed by Bengali NLP agent."
+    },
+    {
+      "mode": "streaming",
+      "question": "বাংলা ভাষা কী?",
+      "status": "success",
+      "status_code": 200,
+      "first_chunk_ms": 188.75,
+      "total_latency_ms": 843.06,
+      "chunks_received": 13,
+      "response_length": 83,
+      "response_preview": "বাংলা প্রশ্নের উত্তর: বাংলা ভাষা কী? - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।"
+    }
+  ]
+}
