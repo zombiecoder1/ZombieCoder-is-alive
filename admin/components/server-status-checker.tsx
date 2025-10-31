@@ -10,29 +10,32 @@ import { ConnectionTester } from "./connection-tester"
 
 interface ServerStatus {
   endpoint: string
+  name?: string
   status: "online" | "offline" | "checking"
   responseTime?: number
   lastChecked: string
 }
 
+const GATEWAY_URL = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8001"
+const AGENTS = [
+  { name: "Gateway", port: 8001 },
+  { name: "Bengali NLP", port: 8002 },
+  { name: "Code Generation", port: 8003 },
+  { name: "Code Review", port: 8004 },
+  { name: "Documentation", port: 8005 },
+  { name: "Testing", port: 8006 },
+  { name: "Deployment", port: 8007 },
+]
+
 export function ServerStatusChecker() {
-  const [servers, setServers] = useState<ServerStatus[]>([
-    {
-      endpoint: "http://localhost:3307/status",
-      status: "checking",
+  const [servers, setServers] = useState<ServerStatus[]>(
+    AGENTS.map(agent => ({
+      endpoint: `http://localhost:${agent.port}/health`,
+      name: agent.name,
+      status: "checking" as const,
       lastChecked: "Never",
-    },
-    {
-      endpoint: "http://localhost:3307/models",
-      status: "checking",
-      lastChecked: "Never",
-    },
-    {
-      endpoint: "http://localhost:3307/health",
-      status: "checking",
-      lastChecked: "Never",
-    },
-  ])
+    }))
+  )
   const [checking, setChecking] = useState(false)
 
   const checkServerStatus = async () => {
@@ -43,11 +46,14 @@ export function ServerStatusChecker() {
         const startTime = Date.now()
 
         try {
-          // Simulate server check
-          await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 1000))
+          const response = await fetch(server.endpoint, {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(5000), // 5 second timeout
+          })
 
           const responseTime = Date.now() - startTime
-          const isOnline = Math.random() > 0.2 // 80% chance of being online
+          const isOnline = response.ok
 
           return {
             ...server,
@@ -130,8 +136,9 @@ export function ServerStatusChecker() {
                 <XCircle className="h-4 w-4 text-red-500" />
               )}
               <div>
-                <div className="font-medium text-sm">{server.endpoint}</div>
-                <div className="text-xs text-slate-600">Last checked: {server.lastChecked}</div>
+                <div className="font-medium text-sm">{server.name || server.endpoint}</div>
+                <div className="text-xs text-slate-600">{server.endpoint}</div>
+                <div className="text-xs text-slate-500">Last checked: {server.lastChecked}</div>
               </div>
             </div>
             <div className="flex items-center gap-2">
