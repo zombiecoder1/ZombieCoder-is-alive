@@ -29,6 +29,7 @@ logs/
 # IDE
 .vscode/
 .idea/
+.cursor/
 *.swp
 *.swo
 
@@ -42,3 +43,5 @@ Thumbs.db
 # Backups
 backup_*
 *.bak
+.env
+CURSOR_USER_API_KEY

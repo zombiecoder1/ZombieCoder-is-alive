@@ -19,8 +19,10 @@ import {
   HardDrive,
 } from "lucide-react"
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
+import { ServerStatusChecker } from "@/components/server-status-checker"
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const GATEWAY_URL = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8001"
 
 interface DashboardStats {
   active_models: number
@@ -51,6 +53,14 @@ export default function AdminDashboard() {
 
   const fetchDashboardData = async () => {
     try {
+      // Try to fetch from gateway first
+      const gatewayHealth = await fetch(`${GATEWAY_URL}/health`)
+      let gatewayData = null
+      if (gatewayHealth.ok) {
+        gatewayData = await gatewayHealth.json()
+      }
+
+      // Try admin API
       const response = await fetch(`${API_BASE}/api/admin/dashboard`)
       if (response.ok) {
         const data = await response.json()
@@ -58,18 +68,54 @@ export default function AdminDashboard() {
         setPerformanceData(data.performance || getMockPerformanceData())
         setActivityData(data.activity || getMockActivityData())
       } else {
-        // Use mock data if API fails
-        setStats(getMockStats())
+        // Use gateway data if available
+        if (gatewayData) {
+          const stats = getStatsFromGateway(gatewayData)
+          setStats(stats)
+        } else {
+          setStats(getMockStats())
+        }
         setPerformanceData(getMockPerformanceData())
         setActivityData(getMockActivityData())
       }
       setLoading(false)
     } catch (error) {
       console.error("Failed to fetch dashboard data:", error)
-      setStats(getMockStats())
+      // Try gateway as fallback
+      try {
+        const gatewayHealth = await fetch(`${GATEWAY_URL}/health`)
+        if (gatewayHealth.ok) {
+          const gatewayData = await gatewayHealth.json()
+          const stats = getStatsFromGateway(gatewayData)
+          setStats(stats)
+        } else {
+          setStats(getMockStats())
+        }
+      } catch {
+        setStats(getMockStats())
+      }
       setPerformanceData(getMockPerformanceData())
       setActivityData(getMockActivityData())
       setLoading(false)
+    }
+  }
+
+  const getStatsFromGateway = (gatewayData: any): DashboardStats => {
+    const agents = ['bengali_nlp', 'code_generation', 'code_review', 'documentation', 'testing', 'deployment']
+    const healthyAgents = agents.filter(a => gatewayData[a] === 'healthy').length
+    const healthyServers = Object.values(gatewayData).filter((v: any) => v === 'healthy').length
+
+    return {
+      active_models: gatewayData.optimizations?.cache?.cache_size || 0,
+      total_requests: gatewayData.optimizations?.task_queue?.total_tasks?.completed || 0,
+      avg_response_time: gatewayData.optimizations?.connection_pool?.avg_latency_ms || 0,
+      connected_editors: 0,
+      total_servers: agents.length + 1, // +1 for gateway
+      healthy_servers: healthyServers,
+      total_agents: agents.length,
+      active_agents: healthyAgents,
+      system_health: healthyServers === agents.length + 1 ? "healthy" : healthyServers > 0 ? "degraded" : "down",
+      uptime_percentage: gatewayData.optimizations?.connection_pool?.health_score || 95,
     }
   }
 
@@ -318,6 +364,20 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Server Status Checker */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Server className="h-5 w-5" />
+            Server Status
+          </CardTitle>
+          <CardDescription>Real-time status of all Gateway services and agents</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ServerStatusChecker />
+        </CardContent>
+      </Card>
 
       {/* Quick Actions */}
       <Card>

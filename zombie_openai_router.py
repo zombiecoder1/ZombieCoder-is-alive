@@ -9,7 +9,7 @@ import json
 import logging
 import time
 import uuid
-from typing import Dict, List, Optional, Any, AsyncGenerator
+from typing import Dict, List, Optional, Any, AsyncGenerator, Union
 from fastapi import FastAPI, HTTPException, Header, Request, Response
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,6 +25,14 @@ from optimized_cache_warmup import cache_warmup as cache_manager
 from async_task_queue import task_queue_manager, TaskPriority, TaskStatus
 from connection_pool_monitor import connection_monitor
 from user_rate_limiter import user_rate_limiter
+
+# Import Cursor API Provider
+try:
+    from core.providers.cursor_provider import cursor_provider
+    CURSOR_AVAILABLE = True
+except ImportError:
+    CURSOR_AVAILABLE = False
+    logger.warning("⚠️ Cursor provider not available - install required dependencies")
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -45,21 +53,34 @@ AGENTS = {
 }
 
 # OpenAI-compatible Models - Fine-tuned routing with dedicated model IDs
+# All models use local agents - no external GPT/Claude dependencies
 OPENAI_MODELS = {
-    "gpt-3.5-turbo": "bengali_nlp",      # Keep for Bengali queries
-    "gpt-4": "code_review",              # Fixed: Code review tasks
-    "gpt-4-turbo": "testing",            # Fixed: Testing tasks
-    "codex": "code_generation",          # Keep: Code generation
-    "local-code-gen": "code_generation", # NEW: Dedicated code generation model
-    "local-code-review": "code_review",  # NEW: Dedicated code review model
-    "local-testing": "testing",          # NEW: Dedicated testing model
-    "local-docs": "documentation",       # NEW: Dedicated documentation model
-    "local-deploy": "deployment",        # NEW: Dedicated deployment model
-    "davinci-codex": "deployment",       # Fixed: Deployment tasks
-    "claude-instant": "documentation",   # Keep: Documentation
-    "claude": "documentation",           # Keep: Documentation
-    "tts-1": "voice_processor",          # Keep: Voice processing
-    "whisper-1": "voice_processor"       # Keep: Voice processing
+    # Local Agent Models (Primary - Recommended)
+    "local-bengali-nlp": "bengali_nlp",      # Bengali NLP & General queries
+    "local-code-gen": "code_generation",     # Code generation (Recommended for coding)
+    "local-code-review": "code_review",      # Code review & analysis
+    "local-testing": "testing",              # Testing & test cases
+    "local-docs": "documentation",           # Documentation writing
+    "local-deploy": "deployment",            # Deployment & infrastructure
+    "local-vision": "code_review",           # Vision/image processing (routes to code_review)
+    
+    # Legacy Compatibility Aliases (for backward compatibility)
+    "gpt-3.5-turbo": "bengali_nlp",         # Alias for local-bengali-nlp
+    "gpt-4": "code_review",                 # Alias for local-code-review
+    "gpt-4-turbo": "testing",               # Alias for local-testing
+    "codex": "code_generation",             # Alias for local-code-gen
+    "davinci-codex": "deployment",          # Alias for local-deploy
+    "claude-instant": "documentation",      # Alias for local-docs
+    "claude": "documentation",              # Alias for local-docs
+    
+    # Voice Processing
+    "tts-1": "voice_processor",             # Text-to-speech
+    "whisper-1": "voice_processor",        # Speech-to-text
+    
+    # Cursor API Models (if available)
+    "cursor-default": "cursor_api",         # Cursor default model
+    "cursor-agent": "cursor_api",           # Cursor Agent model
+    "cursor-cloud": "cursor_api"             # Cursor Cloud model
 }
 
 app = FastAPI(
@@ -87,6 +108,19 @@ app.add_middleware(
 async def startup_event():
     """Initialize optimization systems on startup"""
     logger.info("🚀 Starting ZombieCoder Gateway with Live Streaming Support...")
+    
+    # Check Cursor API availability
+    if CURSOR_AVAILABLE:
+        try:
+            cursor_available = await cursor_provider.is_available()
+            if cursor_available:
+                logger.info("✅ Cursor API provider available")
+            else:
+                logger.warning("⚠️ Cursor API configured but not available")
+        except Exception as e:
+            logger.debug(f"Cursor API check: {e}")
+    else:
+        logger.info("ℹ️ Cursor API provider not configured (optional)")
     
     # Start user rate limiter
     await user_rate_limiter.start_cleanup()
@@ -122,13 +156,14 @@ async def startup_event():
     
     # Warm up cache (with delay to let gateway fully start)
     logger.info("🔥 Starting cache warmup...")
-    await asyncio.sleep(5)  # Wait for gateway to be fully ready
+    # Wait for gateway to be fully ready - uvicorn needs time to start the server
+    await asyncio.sleep(3)  # Initial delay
     try:
         await cache_manager.warmup_cache_via_gateway()
         logger.info("✅ Cache warmup completed")
     except Exception as e:
         logger.warning(f"⚠️ Cache warmup failed: {str(e)}")
-        logger.info("✅ Gateway started without cache warmup")
+        logger.info("✅ Gateway started without cache warmup (will retry on next startup)")
     
     logger.info("🎉 Gateway startup completed with all optimizations active!")
 
@@ -154,10 +189,10 @@ async def shutdown_event():
 # Pydantic Models
 class ChatMessage(BaseModel):
     role: str
-    content: str
+    content: Union[str, List[Dict[str, Any]]]  # Support both text and multimodal (text + image)
 
 class ChatCompletionsRequest(BaseModel):
-    model: str
+    model: Optional[str] = "local-code-gen"  # Default to local-code-gen for coding tasks
     messages: List[ChatMessage]
     stream: Optional[bool] = False
     temperature: Optional[float] = 0.7
@@ -173,17 +208,60 @@ class AudioSpeechRequest(BaseModel):
     response_format: str = "mp3"
     speed: float = 1.0
 
-async def route_to_agent(model: str, messages: List[ChatMessage]) -> tuple[str, str]:
+async def route_to_agent(model: Optional[str], messages: List[ChatMessage]) -> tuple[str, str]:
     """Route request to appropriate agent based on model and content - FINE-TUNED"""
+    
+    # Normalize model name (handle None, empty string, or whitespace)
+    if not model or not model.strip():
+        model = "local-code-gen"  # Default model for coding tasks
+    model = model.strip()
     
     # Priority 1: Model-based routing (highest priority for dedicated models)
     if model in OPENAI_MODELS:
         agent_key = OPENAI_MODELS[model]
-        return agent_key, AGENTS[agent_key]["url"]
+        
+        # Check if it's Cursor API model
+        if agent_key == "cursor_api":
+            # Return special marker for Cursor API
+            return "cursor_api", "cursor_api"
+        
+        # Regular agent routing
+        if agent_key in AGENTS:
+            return agent_key, AGENTS[agent_key]["url"]
     
-    # Get content for analysis
-    content = " ".join([msg.content for msg in messages if msg.role == "user"])
+    # Get content for analysis - handle both text and multimodal (text + image)
+    def extract_text(content: Union[str, List[Dict[str, Any]]]) -> str:
+        """Extract text from content, handling both string and multimodal formats"""
+        if isinstance(content, str):
+            return content
+        elif isinstance(content, list):
+            # Multimodal format: extract text from content blocks
+            text_parts = []
+            for block in content:
+                if isinstance(block, dict):
+                    if block.get("type") == "text":
+                        text_parts.append(block.get("text", ""))
+                    elif block.get("type") == "image_url":
+                        # Image detected - mark for vision processing
+                        text_parts.append("[IMAGE]")
+            return " ".join(text_parts)
+        return ""
+    
+    content = " ".join([extract_text(msg.content) for msg in messages if msg.role == "user"])
     content_lower = content.lower()
+    
+    # Check if request contains images (vision request)
+    has_images = any(
+        isinstance(msg.content, list) and 
+        any(block.get("type") == "image_url" for block in msg.content if isinstance(block, dict))
+        for msg in messages if msg.role == "user"
+    )
+    
+    # Route to vision model if images detected (Priority: highest)
+    if has_images:
+        # Always route to vision model when images are detected
+        logger.info("🖼️ Image detected - routing to vision model (code_review)")
+        return "code_review", AGENTS["code_review"]["url"]  # Use code_review for vision processing
     
     # Priority 2: Content-based routing (fallback for generic models)
     
@@ -379,6 +457,26 @@ async def stream_response(agent_url: str, payload: dict, headers: dict, agent_ke
 @app.get("/v1/models")
 async def list_models():
     """List available models"""
+    # Sort models: local models first, then legacy aliases, then voice models
+    local_models = [m for m in OPENAI_MODELS.keys() if m.startswith("local-")]
+    legacy_models = [m for m in OPENAI_MODELS.keys() if m not in local_models and m not in ["tts-1", "whisper-1"] and not m.startswith("cursor-")]
+    voice_models = [m for m in OPENAI_MODELS.keys() if m in ["tts-1", "whisper-1"]]
+    
+    # Add Cursor API models if available
+    cursor_models = []
+    if CURSOR_AVAILABLE:
+        try:
+            cursor_api_models = await cursor_provider.list_models()
+            for cursor_model in cursor_api_models:
+                cursor_models.append(f"cursor-{cursor_model}")
+        except Exception as e:
+            logger.debug(f"Failed to load Cursor models: {e}")
+        # Fallback to default cursor models if API unavailable
+        if not cursor_models:
+            cursor_models = [m for m in OPENAI_MODELS.keys() if m.startswith("cursor-")]
+    
+    sorted_models = local_models + cursor_models + legacy_models + voice_models
+    
     return {
         "object": "list",
         "data": [
@@ -386,12 +484,12 @@ async def list_models():
                 "id": model,
                 "object": "model",
                 "created": int(time.time()),
-                "owned_by": "zombiecoder",
+                "owned_by": "cursor" if model.startswith("cursor-") else "zombiecoder",
                 "permission": [],
                 "root": model,
                 "parent": None
             }
-            for model in OPENAI_MODELS.keys()
+            for model in sorted_models
         ]
     }
 
@@ -413,8 +511,23 @@ async def chat_completions(
         # Extract API key and validate rate limits
         api_key = authorization.replace("Bearer ", "")
         
-        # Calculate estimated tokens for this request
-        estimated_tokens = sum(len(msg.content.split()) for msg in request.messages) * 1.3  # Rough estimation
+        # Calculate estimated tokens for this request - handle multimodal content
+        def estimate_tokens(content: Union[str, List[Dict[str, Any]]]) -> int:
+            """Estimate tokens from content (text or multimodal)"""
+            if isinstance(content, str):
+                return len(content.split())
+            elif isinstance(content, list):
+                tokens = 0
+                for block in content:
+                    if isinstance(block, dict):
+                        if block.get("type") == "text":
+                            tokens += len(block.get("text", "").split())
+                        elif block.get("type") == "image_url":
+                            tokens += 85  # Approximate tokens for image (OpenAI standard)
+                return tokens
+            return 0
+        
+        estimated_tokens = sum(estimate_tokens(msg.content) for msg in request.messages) * 1.3
         estimated_tokens = int(estimated_tokens) + (request.max_tokens or 1000)
         
         # Validate request against rate limits
@@ -429,11 +542,78 @@ async def chat_completions(
                 }
             )
         
-        # Route to appropriate agent
-        agent_key, agent_url = await route_to_agent(request.model, request.messages)
+        # Normalize model name (handle None, empty, or default)
+        model = request.model or "local-code-gen"
+        if not model.strip():
+            model = "local-code-gen"
+        model = model.strip()
         
-        # Get user query for cache check
-        user_query = " ".join([msg.content for msg in request.messages if msg.role == "user"])
+        # Route to appropriate agent
+        agent_key, agent_url = await route_to_agent(model, request.messages)
+        
+        # Update request.model for consistency
+        request.model = model
+        
+        # Get user query for cache check - handle multimodal content
+        def extract_query_text(content: Union[str, List[Dict[str, Any]]]) -> str:
+            """Extract text query from content"""
+            if isinstance(content, str):
+                return content
+            elif isinstance(content, list):
+                text_parts = []
+                for block in content:
+                    if isinstance(block, dict) and block.get("type") == "text":
+                        text_parts.append(block.get("text", ""))
+                return " ".join(text_parts)
+            return ""
+        
+        user_query = " ".join([extract_query_text(msg.content) for msg in request.messages if msg.role == "user"])
+        
+        # Check if Cursor API is requested
+        if agent_key == "cursor_api" and CURSOR_AVAILABLE:
+            try:
+                logger.info("🌐 Using Cursor API provider")
+                
+                # Prepare messages for Cursor API
+                cursor_messages = []
+                for msg in request.messages:
+                    if isinstance(msg.content, str):
+                        cursor_messages.append({"role": msg.role, "content": msg.content})
+                    elif isinstance(msg.content, list):
+                        # Handle multimodal content
+                        cursor_messages.append({"role": msg.role, "content": str(msg.content)})
+                    else:
+                        cursor_messages.append({"role": msg.role, "content": str(msg.content)})
+                
+                # Call Cursor API
+                cursor_response = await cursor_provider.chat_completions(
+                    messages=cursor_messages,
+                    model=model if model and model.startswith("cursor-") else None,
+                    max_tokens=request.max_tokens,
+                    temperature=request.temperature,
+                    stream=request.stream
+                )
+                
+                # Add gateway metadata
+                if "meta" not in cursor_response:
+                    cursor_response["meta"] = {}
+                
+                cursor_response["meta"]["gateway"] = True
+                cursor_response["meta"]["provider"] = "cursor"
+                cursor_response["meta"]["model_source"] = "cursor_api"
+                cursor_response["meta"]["routed_to"] = "cursor_api"
+                cursor_response["meta"]["agent_name"] = "ZombieCoder"
+                cursor_response["meta"]["tagline"] = "যেখানে কোড ও কথা বলে"
+                
+                logger.info("✅ Cursor API response received")
+                return cursor_response
+                
+            except Exception as e:
+                logger.error(f"❌ Cursor API error: {e}")
+                # Fallback to local agent
+                logger.info("🔄 Falling back to local agent")
+                model = "local-code-gen"
+                agent_key, agent_url = await route_to_agent(model, request.messages)
         
         # TODO: Cache check disabled temporarily - get_cached_response method not implemented
         # if not request.stream:
@@ -737,15 +917,36 @@ async def get_health_status():
 
 @app.post("/monitoring/cache/clear")
 async def clear_cache():
-    """Clear the cache"""
-    cache_manager.clear_cache()
-    return {"message": "Cache cleared successfully"}
+    """Clear the cache statistics"""
+    cache_manager.clear_cache_stats()
+    logger.info("🔄 Cache statistics cleared")
+    return {
+        "message": "Cache statistics cleared successfully",
+        "status": "success",
+        "timestamp": time.time()
+    }
 
 @app.post("/monitoring/cache/warmup")
 async def warmup_cache():
     """Manually trigger cache warmup"""
+    logger.info("🔥 Manual cache warmup requested")
     results = await cache_manager.warmup_cache_via_gateway()
-    return {"message": "Cache warmup completed", "results": results}
+    
+    if "error" in results:
+        return {
+            "message": "Cache warmup failed",
+            "status": "failed",
+            "error": results.get("error"),
+            "details": results.get("message"),
+            "timestamp": time.time()
+        }
+    
+    return {
+        "message": "Cache warmup completed successfully",
+        "status": "success",
+        "results": results,
+        "timestamp": time.time()
+    }
 
 @app.get("/agents")
 async def list_agents():

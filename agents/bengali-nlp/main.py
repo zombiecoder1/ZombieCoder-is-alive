@@ -11,6 +11,7 @@ import uuid
 import os
 import time
 import logging
+import httpx
 
 load_dotenv()
 app = FastAPI(title="Bengali NLP Agent", version="1.0.0")
@@ -165,28 +166,26 @@ async def get_status():
 @app.post("/api/process", response_model=TextResponse)
 async def process_text(request: TextRequest):
     try:
-        # Call local model service
-        import requests
-        
+        # Call local model service using async httpx
         model_request = {
             "prompt": f"Analyze this Bengali text: {request.text}. Task: {request.task}",
-            "model": "llama2",
+            "model": "deepseek-coder:1.3b",
             "max_tokens": 500,
             "temperature": 0.3
         }
         
         try:
-            response = requests.post(
-                "http://localhost:5252/api/generate",
-                json=model_request,
-                timeout=30
-            )
-            
-            if response.status_code == 200:
-                model_result = response.json()
-                ai_analysis = model_result.get("response", "")
-            else:
-                ai_analysis = "Local model analysis unavailable"
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(
+                    "http://localhost:5252/api/generate",
+                    json=model_request
+                )
+                
+                if response.status_code == 200:
+                    model_result = response.json()
+                    ai_analysis = model_result.get("response", "")
+                else:
+                    ai_analysis = "Local model analysis unavailable"
         except:
             ai_analysis = "Local model analysis unavailable"
         
@@ -328,9 +327,8 @@ async def chat_completions(request: ChatCompletionsRequest, authorization: Optio
         
         start_time = time.time()
         
-        # Get authentic AI response from Ollama service
+        # Get authentic AI response from Ollama service using async httpx
         try:
-            import requests
             ollama_request = {
                 "prompt": user_message,
                 "model": "deepseek-coder:1.3b",  # Use your available Ollama model
@@ -338,23 +336,26 @@ async def chat_completions(request: ChatCompletionsRequest, authorization: Optio
                 "temperature": request.temperature or 0.7
             }
             
-            ollama_response = requests.post(
-                "http://localhost:5252/api/generate",
-                json=ollama_request,
-                timeout=30
-            )
-            
-            if ollama_response.status_code == 200:
-                result = ollama_response.json()
-                response_text = result.get("response", "")
-                if not response_text:
-                    raise Exception("Empty response from Ollama")
-                logger.info(f"✅ Got authentic AI response from Ollama ({len(response_text)} chars)")
-            else:
-                raise Exception(f"Ollama service error: {ollama_response.status_code}")
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                ollama_response = await client.post(
+                    "http://localhost:5252/api/generate",
+                    json=ollama_request
+                )
+                
+                if ollama_response.status_code == 200:
+                    result = ollama_response.json()
+                    response_text = result.get("response", "")
+                    if not response_text:
+                        raise Exception("Empty response from Ollama")
+                    logger.info(f"✅ Got authentic AI response from Ollama ({len(response_text)} chars)")
+                else:
+                    raise Exception(f"Ollama service error: {ollama_response.status_code}")
                 
         except Exception as e:
-            logger.warning(f"Ollama service unavailable: {e}, using fallback response")
+            import traceback
+            error_details = traceback.format_exc()
+            logger.error(f"Ollama service unavailable: {e}")
+            logger.error(f"Error details: {error_details}")
             # Fallback to simple response if Ollama unavailable
             if any('\u0980' <= char <= '\u09FF' for char in user_message):
                 response_text = f"দুঃখিত, AI মডেল সেবা এখন উপলব্ধ নেই। আপনার প্রশ্ন: {user_message}"

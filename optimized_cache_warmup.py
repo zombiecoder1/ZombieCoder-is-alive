@@ -10,7 +10,6 @@ import time
 import logging
 from typing import Dict, List, Any
 from datetime import datetime
-import aiohttp
 import httpx
 
 # Configure logging
@@ -71,10 +70,16 @@ class OptimizedCacheWarmup:
         total_warmed = 0
         warmup_results = {}
         
-        # Check if gateway is available
+        # Check if gateway is available (with retry mechanism)
+        logger.info("🔍 Checking gateway health before cache warmup...")
         if not await self._check_gateway_health():
-            logger.error("❌ Gateway is not available for cache warmup")
-            return {"error": "Gateway unavailable"}
+            logger.error("❌ Gateway is not available for cache warmup after retries")
+            logger.info("💡 Cache warmup will be skipped. Gateway will continue to work normally.")
+            return {
+                "error": "Gateway unavailable",
+                "message": "Gateway health check failed after retries. Cache warmup skipped.",
+                "gateway_url": self.gateway_url
+            }
         
         # Warm up each agent type
         for agent_type, queries in self.test_queries.items():
@@ -99,19 +104,50 @@ class OptimizedCacheWarmup:
             "results": warmup_results
         }
 
-    async def _check_gateway_health(self) -> bool:
-        """Check if gateway is healthy"""
-        try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
-                response = await client.get(f"{self.gateway_url}/health")
-                return response.status_code == 200
-        except Exception as e:
-            logger.error(f"Gateway health check failed: {str(e)}")
-            return False
+    async def _check_gateway_health(self, max_retries: int = 3, retry_delay: float = 2.0) -> bool:
+        """Check if gateway is healthy with retry mechanism"""
+        for attempt in range(max_retries):
+            try:
+                async with httpx.AsyncClient(timeout=5.0) as client:
+                    response = await client.get(f"{self.gateway_url}/health")
+                    if response.status_code == 200:
+                        logger.info(f"✅ Gateway health check passed (attempt {attempt + 1}/{max_retries})")
+                        return True
+                    else:
+                        logger.warning(f"⚠️ Gateway health check returned {response.status_code} (attempt {attempt + 1}/{max_retries})")
+            except httpx.ConnectError as e:
+                logger.warning(f"⚠️ Gateway connection error (attempt {attempt + 1}/{max_retries}): {str(e)}")
+            except Exception as e:
+                logger.warning(f"⚠️ Gateway health check failed (attempt {attempt + 1}/{max_retries}): {str(e)}")
+            
+            # Wait before retry (except for last attempt)
+            if attempt < max_retries - 1:
+                await asyncio.sleep(retry_delay)
+        
+        logger.error(f"❌ Gateway health check failed after {max_retries} attempts")
+        return False
 
     async def _warmup_agent_queries(self, queries: List[Dict], agent_type: str) -> List[Dict]:
         """Warm up queries for a specific agent type"""
         results = []
+        
+        # Use personal API key for cache warmup (unlimited access)
+        # Import at runtime to ensure it's loaded after gateway startup
+        try:
+            import sys
+            if 'personal_user_config' in sys.modules:
+                from personal_user_config import PERSONAL_USER_CONFIG
+                api_key = PERSONAL_USER_CONFIG.get("api_key", "sk-sahon-personal-2024")
+            else:
+                # Try importing fresh
+                from personal_user_config import PERSONAL_USER_CONFIG
+                api_key = PERSONAL_USER_CONFIG.get("api_key", "sk-sahon-personal-2024")
+        except Exception as e:
+            logger.warning(f"⚠️ Could not load personal config: {str(e)}")
+            # Fallback to default key
+            api_key = "sk-sahon-personal-2024"
+        
+        logger.info(f"🔑 Using API key for warmup: {api_key[:15]}...")
         
         async with httpx.AsyncClient(timeout=30.0) as client:
             for query_data in queries:
@@ -126,7 +162,7 @@ class OptimizedCacheWarmup:
                     response = await client.post(
                         f"{self.gateway_url}/v1/chat/completions",
                         json=payload,
-                        headers={"Authorization": "Bearer cache-warmup-token"}
+                        headers={"Authorization": f"Bearer {api_key}"}
                     )
                     response_time = time.time() - start_time
                     
@@ -169,6 +205,14 @@ class OptimizedCacheWarmup:
         """Test cache performance by making duplicate requests"""
         logger.info("🧪 Testing cache performance...")
         
+        # Use personal API key for cache test (unlimited access)
+        try:
+            from personal_user_config import PERSONAL_USER_CONFIG
+            api_key = PERSONAL_USER_CONFIG.get("api_key", "sk-sahon-personal-2024")
+        except:
+            # Fallback to default key if personal config not available
+            api_key = "sk-sahon-personal-2024"
+        
         test_query = {
             "model": "gpt-3.5-turbo",
             "messages": [{"role": "user", "content": "Test cache performance"}],
@@ -183,7 +227,7 @@ class OptimizedCacheWarmup:
             response1 = await client.post(
                 f"{self.gateway_url}/v1/chat/completions",
                 json=test_query,
-                headers={"Authorization": "Bearer cache-test-token"}
+                headers={"Authorization": f"Bearer {api_key}"}
             )
             time1 = time.time() - start_time
             
@@ -201,7 +245,7 @@ class OptimizedCacheWarmup:
                 response2 = await client.post(
                     f"{self.gateway_url}/v1/chat/completions",
                     json=test_query,
-                    headers={"Authorization": "Bearer cache-test-token"}
+                    headers={"Authorization": f"Bearer {api_key}"}
                 )
                 time2 = time.time() - start_time
                 
