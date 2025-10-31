@@ -15,6 +15,9 @@ import os
 from dotenv import load_dotenv
 import httpx
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 # Load environment variables
 load_dotenv()
@@ -27,6 +30,25 @@ DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 DB_NAME = os.getenv("DB_NAME", "zombiecoder_admin")
 GATEWAY_PORT = int(os.getenv("GATEWAY_PORT", "5000"))
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+
+# ZombieCoder Gateway Connection (from .env)
+ZOMBIECODER_GATEWAY_HOST = os.getenv("ZOMBIECODER_GATEWAY_HOST", "http://127.0.0.1")
+ZOMBIECODER_GATEWAY_PORT = int(os.getenv("ZOMBIECODER_GATEWAY_PORT", "8001"))
+ZOMBIECODER_ORCHESTRATOR_PORT = int(os.getenv("ZOMBIECODER_ORCHESTRATOR_PORT", "8100"))
+ZOMBIECODER_OLLAMA_SERVICE_PORT = int(os.getenv("ZOMBIECODER_OLLAMA_SERVICE_PORT", "5252"))
+ZOMBIECODER_API_KEY = os.getenv("ZOMBIECODER_API_KEY", "sk-sahon-personal-2024")
+
+# Agent ports from .env
+AGENT_PORTS = {
+    "bengali_nlp": int(os.getenv("BENGALI_NLP_PORT", "8002")),
+    "code_generation": int(os.getenv("CODE_GEN_PORT", "8003")),
+    "code_review": int(os.getenv("CODE_REVIEW_PORT", "8004")),
+    "documentation": int(os.getenv("DOCS_PORT", "8005")),
+    "testing": int(os.getenv("TESTING_PORT", "8006")),
+    "deployment": int(os.getenv("DEPLOY_PORT", "8007"))
+}
+
+ZOMBIECODER_GATEWAY_URL = f"{ZOMBIECODER_GATEWAY_HOST}:{ZOMBIECODER_GATEWAY_PORT}"
 
 # Create database URL
 DATABASE_URL = f"mysql+mysqlconnector://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
