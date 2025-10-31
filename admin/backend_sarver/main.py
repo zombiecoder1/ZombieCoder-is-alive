@@ -270,18 +270,51 @@ async def health_check():
 
 @app.get("/api/admin/health/all")
 async def check_all_health(db: Session = Depends(get_db)):
-    """Check health of all servers and agents"""
+    """Check health of all servers and agents - Connects to real ZombieCoder Gateway"""
     servers = db.query(Server).filter(Server.is_active == True).all()
     agents = db.query(Agent).filter(Agent.is_active == True).all()
+    
+    # Check real ZombieCoder Gateway health
+    gateway_health = {}
+    agent_health_statuses = {}
+    
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            # Check Gateway
+            try:
+                response = await client.get(f"{ZOMBIECODER_GATEWAY_URL}/health")
+                if response.status_code == 200:
+                    gateway_health = {"status": "healthy", "gateway": response.json()}
+                else:
+                    gateway_health = {"status": "unhealthy", "error": f"Status {response.status_code}"}
+            except Exception as e:
+                gateway_health = {"status": "down", "error": str(e)}
+            
+            # Check each agent from database
+            for agent in agents:
+                server = db.query(Server).filter(Server.id == agent.server_id).first()
+                if server:
+                    agent_url = f"{server.base_url}:{server.port}"
+                    try:
+                        agent_response = await client.get(f"{agent_url}/health", timeout=2.0)
+                        if agent_response.status_code == 200:
+                            agent_health_statuses[agent.id] = "healthy"
+                        else:
+                            agent_health_statuses[agent.id] = "degraded"
+                    except:
+                        agent_health_statuses[agent.id] = "down"
+    except Exception as e:
+        logger.error(f"Health check error: {e}")
     
     total_servers = len(servers)
     healthy_servers = sum(1 for s in servers if s.latency_ms and s.latency_ms < 1000)
     
     total_agents = len(agents)
-    healthy_agents = sum(1 for a in agents if a.health_status == "healthy")
+    healthy_agents = sum(1 for agent_id, status in agent_health_statuses.items() if status == "healthy")
     
     return {
-        "overall_status": "healthy" if healthy_servers > total_servers / 2 else "degraded",
+        "overall_status": "healthy" if healthy_servers > total_servers / 2 and gateway_health.get("status") == "healthy" else "degraded",
+        "zombiecoder_gateway": gateway_health,
         "servers": {
             "total": total_servers,
             "healthy": healthy_servers,
@@ -290,11 +323,62 @@ async def check_all_health(db: Session = Depends(get_db)):
         "agents": {
             "total": total_agents,
             "healthy": healthy_agents,
-            "degraded": sum(1 for a in agents if a.health_status == "degraded"),
-            "down": sum(1 for a in agents if a.health_status == "down")
+            "degraded": sum(1 for s in agent_health_statuses.values() if s == "degraded"),
+            "down": sum(1 for s in agent_health_statuses.values() if s == "down"),
+            "details": agent_health_statuses
         },
         "timestamp": datetime.utcnow().isoformat()
     }
+
+@app.get("/api/admin/zombiecoder/gateway/health")
+async def get_zombiecoder_gateway_health():
+    """Direct health check for ZombieCoder Gateway"""
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            response = await client.get(f"{ZOMBIECODER_GATEWAY_URL}/health")
+            if response.status_code == 200:
+                return {
+                    "status": "healthy",
+                    "gateway_response": response.json(),
+                    "gateway_url": ZOMBIECODER_GATEWAY_URL
+                }
+            else:
+                return {"status": "unhealthy", "error": f"Status {response.status_code}"}
+    except Exception as e:
+        return {"status": "down", "error": str(e), "gateway_url": ZOMBIECODER_GATEWAY_URL}
+
+@app.get("/api/admin/zombiecoder/ping")
+async def zombiecoder_ping():
+    """Zombie Truth Pulse - Ping ZombieCoder Gateway"""
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            response = await client.get(f"{ZOMBIECODER_GATEWAY_URL}/ping")
+            if response.status_code == 200:
+                return response.json()
+            else:
+                return {"status": "error", "error": f"Status {response.status_code}"}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+
+@app.post("/api/admin/zombiecoder/chat")
+async def zombiecoder_chat(request: Dict[str, Any]):
+    """Proxy chat request to ZombieCoder Gateway"""
+    try:
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            response = await client.post(
+                f"{ZOMBIECODER_GATEWAY_URL}/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {ZOMBIECODER_API_KEY}",
+                    "Content-Type": "application/json"
+                },
+                json=request
+            )
+            if response.status_code == 200:
+                return response.json()
+            else:
+                raise HTTPException(status_code=response.status_code, detail=response.text)
+    except httpx.RequestError as e:
+        raise HTTPException(status_code=503, detail=f"Gateway unavailable: {str(e)}")
 
 # Server endpoints
 @app.get("/api/admin/servers", response_model=List[ServerResponse])
