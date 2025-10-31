@@ -20,6 +20,10 @@ import httpx
 import uvicorn
 import os
 
+# Configure logging FIRST (before any logger usage)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
 # Import optimization systems
 from optimized_cache_warmup import cache_warmup as cache_manager
 from async_task_queue import task_queue_manager, TaskPriority, TaskStatus
@@ -33,10 +37,6 @@ try:
 except ImportError:
     CURSOR_AVAILABLE = False
     logger.warning("⚠️ Cursor provider not available - install required dependencies")
-
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 # Load environment variables
 load_dotenv()
