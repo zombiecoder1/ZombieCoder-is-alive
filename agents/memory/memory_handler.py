@@ -15,8 +15,14 @@ from pathlib import Path
 class ZombieCoderMemoryHandler:
     """Unified memory handler for all ZombieCoder agents"""
     
-    def __init__(self, agent_name: str, base_path: str = "/home/sahon/Desktop/Try/workspace/agents/memory"):
+    def __init__(self, agent_name: str, base_path: Optional[str] = None):
         self.agent_name = agent_name
+        # Use project-relative path if not specified
+        if base_path is None:
+            # Default to project root / agents / memory
+            current_file = Path(__file__)
+            project_root = current_file.parent.parent.parent  # Go up to Open-AI-Gateway
+            base_path = str(project_root / "agents" / "memory")
         self.base_path = Path(base_path)
         self.db_path = self.base_path / agent_name / "memory.db"
         self.cache_path = self.base_path / agent_name / "cache"

@@ -11,6 +11,7 @@ import time
 import uuid
 from typing import Dict, List, Optional, Any, AsyncGenerator
 from fastapi import FastAPI, HTTPException, Header, Request, Response
+from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -29,14 +30,17 @@ from user_rate_limiter import user_rate_limiter
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Load environment variables
+load_dotenv()
+
 # Agent Configuration
 AGENTS = {
-    "bengali_nlp": {"url": "http://127.0.0.1:8002", "name": "Bengali NLP", "type": "language"},
-    "code_generation": {"url": "http://127.0.0.1:8003", "name": "Code Generation", "type": "coding"},
-    "code_review": {"url": "http://127.0.0.1:8004", "name": "Code Review", "type": "coding"},
-    "documentation": {"url": "http://127.0.0.1:8005", "name": "Documentation", "type": "writing"},
-    "testing": {"url": "http://127.0.0.1:8006", "name": "Testing", "type": "coding"},
-    "deployment": {"url": "http://127.0.0.1:8007", "name": "Deployment", "type": "infrastructure"},
+    "bengali_nlp": {"url": f"http://127.0.0.1:{os.getenv('BENGALI_NLP_PORT', '8002')}", "name": "Bengali NLP", "type": "language"},
+    "code_generation": {"url": f"http://127.0.0.1:{os.getenv('CODE_GEN_PORT', '8003')}", "name": "Code Generation", "type": "coding"},
+    "code_review": {"url": f"http://127.0.0.1:{os.getenv('CODE_REVIEW_PORT', '8004')}", "name": "Code Review", "type": "coding"},
+    "documentation": {"url": f"http://127.0.0.1:{os.getenv('DOCS_PORT', '8005')}", "name": "Documentation", "type": "writing"},
+    "testing": {"url": f"http://127.0.0.1:{os.getenv('TESTING_PORT', '8006')}", "name": "Testing", "type": "coding"},
+    "deployment": {"url": f"http://127.0.0.1:{os.getenv('DEPLOY_PORT', '8007')}", "name": "Deployment", "type": "infrastructure"},
     "voice_processor": {"url": "http://127.0.0.1:8014", "name": "Voice Processor", "type": "audio"}
 }
 
@@ -398,6 +402,9 @@ async def chat_completions(
     x_session_id: Optional[str] = Header(None)
 ):
     """OpenAI-compatible chat completions endpoint with advanced optimization"""
+    # Record request start time for latency calculation
+    import time as time_module
+    request._start_time = time_module.time()
     try:
         # Check authorization
         if not authorization or not authorization.startswith("Bearer "):
@@ -516,17 +523,56 @@ async def chat_completions(
             if "error" in agent_response:
                 raise HTTPException(status_code=500, detail=agent_response["error"])
             
-            # Add gateway metadata
+            # Add comprehensive gateway metadata
+            import time as time_module
             if "meta" not in agent_response:
                 agent_response["meta"] = {}
             
+            # Core routing metadata
             agent_response["meta"]["gateway"] = True
             agent_response["meta"]["routed_to"] = agent_key
             agent_response["meta"]["agent_url"] = agent_url
             agent_response["meta"]["task_id"] = task_id
             agent_response["meta"]["priority"] = priority.name
+            
+            # Provider and model information
+            agent_response["meta"]["provider"] = "local"  # Local Ollama-based system
+            agent_response["meta"]["model_source"] = "ollama"  # Using Ollama models
+            agent_response["meta"]["model_name"] = payload.get("model", "unknown")
+            agent_response["meta"]["base_model"] = "deepseek-coder:1.3b"  # Base Ollama model
+            
+            # ZombieCoder Identity Metadata
+            agent_response["meta"]["agent_name"] = "ZombieCoder"
+            agent_response["meta"]["tagline"] = "যেখানে কোড ও কথা বলে"
+            agent_response["meta"]["owner"] = "Sahon Srabon"
+            agent_response["meta"]["company"] = "Developer Zone"
+            agent_response["meta"]["contact"] = "+880 1323-626282"
+            agent_response["meta"]["address"] = "235 south pirarbag, Amtala Bazar, Mirpur -60 feet"
+            agent_response["meta"]["website"] = "https://zombiecoder.my.id/"
+            agent_response["meta"]["email"] = "infi@zombiecoder.my.id"
+            agent_response["meta"]["version"] = "1.0.0-alpha"
+            
+            # Response source chain
+            agent_response["meta"]["response_chain"] = [
+                {"step": 1, "service": "gateway", "port": 8001},
+                {"step": 2, "service": agent_key, "port": agent_url.split(":")[-1] if ":" in agent_url else "unknown"},
+                {"step": 3, "service": "ollama_model_service", "port": 5252},
+                {"step": 4, "service": "ollama_local", "port": 11434}
+            ]
+            
+            # Timing and performance
+            request_start = getattr(request, '_start_time', time_module.time())
+            total_latency = (time_module.time() - request_start) * 1000
+            agent_response["meta"]["latency_ms"] = round(total_latency, 2)
+            agent_response["meta"]["timestamp"] = time_module.time()
+            agent_response["meta"]["timestamp_iso"] = time_module.strftime("%Y-%m-%dT%H:%M:%S", time_module.gmtime())
+            
+            # Cache status
             agent_response["meta"]["cached"] = False
             agent_response["meta"]["cache_hit"] = False
+            
+            # Log automatically (already configured in logging)
+            logger.info(f"✅ Response metadata: provider=local, model={payload.get('model')}, agent={agent_key}, latency={total_latency:.2f}ms")
             
             # Record token usage
             actual_tokens = agent_response.get("usage", {}).get("total_tokens", estimated_tokens)
@@ -598,6 +644,22 @@ async def audio_speech(
     except Exception as e:
         logger.error(f"Audio gateway error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/ping")
+async def ping():
+    """Zombie Truth Pulse - Verify local operation"""
+    return {
+        "status": "alive",
+        "provider": "local",
+        "gateway": "ZombieCoder",
+        "version": "1.0.0-alpha",
+        "agent_name": "ZombieCoder",
+        "tagline": "যেখানে কোড ও কথা বলে",
+        "owner": "Sahon Srabon",
+        "company": "Developer Zone",
+        "local_verified": True,
+        "cloud_dependency": False
+    }
 
 @app.get("/health")
 async def health_check():

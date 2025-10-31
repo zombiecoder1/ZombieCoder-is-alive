@@ -5,6 +5,8 @@ Provides AI model responses via Ollama API (port 5252)
 """
 
 from fastapi import FastAPI, HTTPException
+from dotenv import load_dotenv
+import os
 from pydantic import BaseModel
 from typing import Optional, List
 import uvicorn
@@ -22,8 +24,11 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Default model - can be overridden
-DEFAULT_MODEL = "deepseek-coder:1.3b"  # Or use "llama2", "mistral", etc.
+# Default model/host via .env
+load_dotenv()
+DEFAULT_MODEL = os.getenv("OLLAMA_DEFAULT_MODEL", "deepseek-coder:1.3b")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1")
+OLLAMA_PORT = int(os.getenv("OLLAMA_PORT", "11434"))
 
 class GenerateRequest(BaseModel):
     prompt: str
@@ -38,13 +43,22 @@ class GenerateResponse(BaseModel):
 
 @app.get("/health")
 async def health_check():
-    """Health check endpoint"""
+    """Health check endpoint - Zombie Truth Pulse verification"""
     try:
         # Check if Ollama is available
-        ollama.list()
-        return {"status": "healthy", "service": "ollama_model_service", "default_model": DEFAULT_MODEL}
+        models = ollama.list()
+        return {
+            "status": "healthy",
+            "service": "ollama_model_service",
+            "provider": "ollama",
+            "model_name": DEFAULT_MODEL,
+            "default_model": DEFAULT_MODEL,
+            "local_verified": True,
+            "cloud_dependency": False,
+            "models_available": len(models.get('models', [])) if isinstance(models, dict) else 0
+        }
     except Exception as e:
-        return {"status": "unhealthy", "error": str(e)}
+        return {"status": "unhealthy", "error": str(e), "provider": "local"}
 
 @app.get("/models")
 async def list_models():

@@ -127,8 +127,10 @@ def meta_profile_text():
 ✉️ ইমেইল: {d['email']}
 """
 
-# Memory system setup
-MEMORY_DB_PATH = "/home/sahon/Desktop/Try/workspace/agents/memory/programming/memory.db"
+# Memory system setup - Use relative path within project
+import os
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MEMORY_DB_PATH = os.path.join(PROJECT_ROOT, "agents", "code-generation", "memory", "memory.db")
 
 def init_memory_db():
     """Initialize memory database"""
