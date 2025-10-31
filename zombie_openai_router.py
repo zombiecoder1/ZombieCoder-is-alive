@@ -12,10 +12,12 @@ import uuid
 from typing import Dict, List, Optional, Any, AsyncGenerator
 from fastapi import FastAPI, HTTPException, Header, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import httpx
 import uvicorn
+import os
 
 # Import optimization systems
 from optimized_cache_warmup import cache_warmup as cache_manager
@@ -61,6 +63,11 @@ app = FastAPI(
     description="Unified OpenAI-compatible API for Multi-Agent System with Advanced Optimization",
     version="2.2.0"
 )
+
+# Mount static files directory for HTML interfaces
+if os.path.exists("public"):
+    app.mount("/public", StaticFiles(directory="public"), name="public")
+    logger.info("✅ Static files mounted: /public")
 
 # CORS middleware
 app.add_middleware(
@@ -309,7 +316,7 @@ async def simulate_streaming_response(content: str, model: str, agent: str) -> A
     yield "data: [DONE]\n\n"
 
 async def stream_response(agent_url: str, payload: dict, headers: dict, agent_key: str, task_id: str, priority: TaskPriority) -> AsyncGenerator[str, None]:
-    """Stream response from agent or simulate if agent unavailable"""
+    """Stream response from agent - NO SIMULATION, ONLY REAL RESPONSES"""
     try:
         # Try to connect to actual agent
         async with httpx.AsyncClient(timeout=5.0) as client:
@@ -320,31 +327,50 @@ async def stream_response(agent_url: str, payload: dict, headers: dict, agent_ke
                 async for chunk in stream_agent_response(agent_url, payload, headers):
                     yield chunk
                 return
-    except:
-        pass
+    except Exception as e:
+        logger.error(f"❌ Agent {agent_key} unavailable: {str(e)}")
     
-    # Agent not available, simulate streaming response
-    logger.info(f"🎭 Simulating streaming response for {agent_key}")
+    # Agent not available - Return ERROR instead of simulated response
+    logger.error(f"🚫 Agent {agent_key} is not available. Returning error response.")
+    error_chunk = {
+        "id": f"chatcmpl-error-{uuid.uuid4()}",
+        "object": "chat.completion.chunk",
+        "created": int(time.time()),
+        "model": payload.get("model", "unknown"),
+        "choices": [{
+            "index": 0,
+            "delta": {
+                "content": f"\n\n❌ Error: Agent '{agent_key}' is not available.\nPlease ensure the agent is running on {agent_url}\n\n"
+            },
+            "finish_reason": None
+        }],
+        "error": {
+            "message": f"Agent {agent_key} unavailable at {agent_url}",
+            "type": "agent_unavailable",
+            "agent_key": agent_key,
+            "agent_url": agent_url
+        }
+    }
+    yield f"data: {json.dumps(error_chunk)}\n\n"
     
-    # Generate a realistic response based on agent type
-    if agent_key == "bengali_nlp":
-        content = "আপনার প্রশ্নের উত্তর দিচ্ছি। এটি একটি বেঙ্গলি এনএলপি এজেন্টের সিমুলেটেড রেসপন্স।"
-    elif agent_key == "code_generation":
-        content = "Here's the code you requested. This is a simulated response from the code generation agent."
-    elif agent_key == "code_review":
-        content = "Code review completed. Here are the issues found and suggestions for improvement."
-    elif agent_key == "testing":
-        content = "Test cases generated successfully. Here are the comprehensive test scenarios."
-    elif agent_key == "documentation":
-        content = "Documentation generated. This includes detailed explanations and examples."
-    elif agent_key == "deployment":
-        content = "Deployment configuration ready. Here's the setup for your application."
-    else:
-        content = f"Response from {agent_key} agent. This is a simulated streaming response."
-    
-    # Stream the simulated response
-    async for chunk in simulate_streaming_response(content, payload["model"], agent_key):
-        yield chunk
+    # Send final chunk
+    final_chunk = {
+        "id": f"chatcmpl-error-{uuid.uuid4()}",
+        "object": "chat.completion.chunk",
+        "created": int(time.time()),
+        "model": payload.get("model", "unknown"),
+        "choices": [{
+            "index": 0,
+            "delta": {},
+            "finish_reason": "stop"
+        }],
+        "error": {
+            "message": f"Agent {agent_key} unavailable",
+            "type": "agent_unavailable"
+        }
+    }
+    yield f"data: {json.dumps(final_chunk)}\n\n"
+    yield "data: [DONE]\n\n"
 
 @app.get("/v1/models")
 async def list_models():
@@ -452,7 +478,34 @@ async def chat_completions(
                 media_type="text/plain"
             )
         else:
-            # Non-streaming response
+            # Non-streaming response - Check if agent is available first
+            try:
+                async with httpx.AsyncClient(timeout=5.0) as client:
+                    health_check = await client.get(f"{agent_url}/health")
+                    if health_check.status_code != 200:
+                        raise HTTPException(
+                            status_code=503,
+                            detail={
+                                "error": f"Agent '{agent_key}' is not available",
+                                "error_type": "agent_unavailable",
+                                "agent_key": agent_key,
+                                "agent_url": agent_url,
+                                "message": f"Please ensure the agent is running on {agent_url}"
+                            }
+                        )
+            except httpx.RequestError as e:
+                raise HTTPException(
+                    status_code=503,
+                    detail={
+                        "error": f"Agent '{agent_key}' is not reachable",
+                        "error_type": "agent_unreachable",
+                        "agent_key": agent_key,
+                        "agent_url": agent_url,
+                        "message": f"Cannot connect to agent at {agent_url}. Please start the agent."
+                    }
+                )
+            
+            # Agent is available, make request
             agent_response = await connection_monitor.make_request(
                 f"{agent_url}/v1/chat/completions",
                 payload,

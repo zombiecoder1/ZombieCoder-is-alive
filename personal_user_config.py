@@ -7,20 +7,21 @@ Unlimited access for personal use
 from user_rate_limiter import user_rate_limiter
 import asyncio
 
-# Personal user configuration with unlimited access
+# Personal user configuration with unlimited access (NO LIMITS)
 PERSONAL_USER_CONFIG = {
     "user_id": "sahon_personal",
     "api_key": "sk-sahon-personal-2024",  # Your personal API key
-    "daily_tokens": 1000000,  # 1 Million tokens per day
-    "hourly_tokens": 100000,  # 100K tokens per hour
-    "monthly_tokens": 5000000,  # 5 Million tokens per month
-    "requests_per_minute": 1000,  # 1000 requests per minute
-    "requests_per_hour": 50000,  # 50K requests per hour
-    "max_tokens_per_request": 32000,  # 32K tokens per request (GPT-4 limit)
+    "daily_tokens": 999999999,  # Unlimited (999M tokens per day)
+    "hourly_tokens": 999999999,  # Unlimited (999M tokens per hour)
+    "monthly_tokens": 999999999,  # Unlimited (999M tokens per month)
+    "requests_per_minute": 999999999,  # Unlimited (999M requests per minute)
+    "requests_per_hour": 999999999,  # Unlimited (999M requests per hour)
+    "max_tokens_per_request": 999999999,  # Unlimited (999M tokens per request)
     "is_active": True,
-    "tier": "owner",  # Special owner tier
+    "tier": "owner",  # Special owner tier - unlimited access
     "created_at": None,
-    "last_reset": None
+    "last_reset": None,
+    "unlimited": True  # Flag to bypass all rate limits BIHAI
 }
 
 # Alternative personal keys for different tools

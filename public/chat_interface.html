@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time AI Chat - ZombieCoder Gateway</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --bg-dark: #1e1e1e;
+            --bg-light: #f5f7fa;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 80vh;
+        }
+        
+        .sidebar {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .chat-area {
+            display: flex;
+            flex-direction: column pic;
+            background-color: var(--bg-light);
+        }
+        
+        .chat-header {
+            background-color: white;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .message.user {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .message.assistant {
+            background-color: white;
+            color: #333;
+            align-self: flex-start;
+            border: 1px solid #ddd;
+        }
+        
+        .chat-input-area {
+            background-color: white;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #chatInput {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        #chatInput:focus {
+            border-color: var(--primary-color);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-primary:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status-online {
+            background-color: var(--success-color);
+            box-shadow: 0 0 5px var(--success-color);
+        }
+        
+        .status-offline {
+            background-color: var(--danger-color);
+        }
+        
+        .agent-selector {
+            margin-bottom: 20px;
+        }
+        
+        .agent-selector label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .agent-selector select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .agent-selector option {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .server-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .server-info-item {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>🤖 ZombieCoder</h2>
+            <div class="agent-selector">
+                <label>এজেন্ট নির্বাচন করুন:</label>
+                <select id="agentSelect">
+                    <option value="auto">Auto (Smart Routing)</option>
+                    <option value="bengali_nlp">Bengali NLP</option>
+                    <option value="code_generation">Code Generation</option>
+                    <option value="code_review">Code Review</option>
+                    <option value="documentation">Documentation</option>
+                    <option value="testing">Testing</option>
+                    <option value="deployment">Deployment</option>
+                </select>
+            </div>
+            
+            <div class="server-info">
+                <div class="server-info-item">
+                    <span class="status-indicator" id="gatewayStatus"></span>
+                    Gateway: <span id="gatewayStatusText">Checking...</span>
+                </div>
+                <div class="server-info-item">
+                    <span class="status-indicator" id="ollamaStatus"></span>
+                    Ollama: <span id="ollamaStatusText">Checking...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h1>💬 Real-Time AI Chat</h1>
+                <div id="connectionStatus">🔄 Connecting...</div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    <strong>🤖 AI Assistant:</strong> হ্যালো! আমি ZombieCoder AI Assistant। আপনি কিভাবে সাহায্য করতে পারি?
+                </div>
+细菌</div>
+            
+            <div class="chat-input-area">
+                <div Byclass="input-group">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        placeholder="আপনার বার্তা লিখুন... (Enter চাপুন)"
+                        autocomplete="off"
+                    />
+                    <button class="btn btn-primary" id="sendButton" onclick="sendMessage()">
+                        পাঠান
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GATEWAY_URL = 'http://localhost:8001';
+        const API_KEY = 'sk-sahon-personal-2024';
+        
+        let isConnected = false;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkServices();
+            setInterval(checkServices, 10000); // Check every 10 seconds
+            
+            // Enter key to send
+            document.getElementById('chatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        });
+        
+        // Check service status
+        async function checkServices() {
+            // Check Gateway
+            try {
+                const response = await fetch(`${GATEWAY_URL}/health`);
+                if (response.ok) {
+                    document.getElementById('gatewayStatus').className = 'status-indicator status-online';
+                    document.getElementById('gatewayStatusText').textContent = 'Online';
+                    isConnected = true;
+                } else {
+                    throw new Error('Gateway offline');
+                }
+            } catch (e) {
+                document.getElementById('gatewayStatus').className = 'status-indicator status-offline';
+                document.getElementById('gatewayStatusText').textContent = 'Offline';
+                isConnected = false;
+            }
+            
+            // Check Ollama
+            try {
+                const response = await fetch('http://localhost:5252/health');
+                if (response.ok) {
+                    document.getElementById('ollamaStatus').className = 'status-indicator status-online';
+                    document.getElementById('ollamaStatusText').textContent = 'Online';
+                } else {
+                    throw new Error('Ollama offline');
+                }
+            } catch (e) {
+                document.getElementById('ollamaStatus').className = 'status-indicator status-offline';
+                document.getElementById('ollamaStatusText').textContent = 'Offline';
+            }
+            
+            // Update connection status
+            if (isConnected) {
+                document.getElementById('connectionStatus').textContent = '✅ Connected';
+            } else {
+                document.getElementById('connectionStatus').textContent = '❌ Disconnected';
+            }
+        }
+        
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            if (!isConnected) {
+                addMessage('assistant', '⚠️ Gateway offline. Please start the gateway first.');
+                return;
+            }
+            
+            // Add user message
+            addMessage('user', message);
+            input.value = '';
+            
+            // Disable input
+            input.disabled = true;
+            document.getElementById('sendButton').disabled = true;
+            document.getElementById('sendButton').innerHTML = '<span class="loading"></span>';
+            
+            // Show typing indicator
+            const typingId = addMessage('assistant', '🔄 Thinking...');
+            
+            try {
+                const agentSelect = document.getElementById('agentSelect').value;
+                let model = 'gpt-3.5-turbo'; // Default
+                
+                // Map agent to model
+                const modelMap = {
+                    'bengali_nlp': 'gpt-3.5-turbo',
+                    'code_generation': 'codex',
+                    'code_review': 'gpt-4',
+                    'documentation': 'claude-instant',
+                    'testing': 'gpt-4-turbo',
+                    'deployment': 'davinci-codex'
+                };
+                
+                if (agentSelect !== 'auto' && modelMap[agentSelect]) {
+                    model = modelMap[agentSelect];
+                }
+                
+                const response = await fetch(`${GATEWAY_URL}/v1/chat/completions`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        messages: [
+                            { role: 'user', content: message }
+                        ],
+                        stream: false,
+                        temperature: 0.7,
+                        max_tokens: 1000
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Gateway error: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const reply = data.choices[0].message.content;
+                const routedTo = data.meta?.routed_to || 'unknown';
+                
+                // Remove typing indicator
+                removeMessage(typingId);
+                
+                // Add response
+                addMessage('assistant', reply, routedTo);
+                
+            } catch (error) {
+                removeMessage(typingId);
+                addMessage('assistant', `❌ Error: ${error.message}`);
+            } finally {
+                input.disabled = false;
+                document.getElementById('sendButton').disabled = false;
+                document.getElementById('sendButton').textContent = 'পাঠান';
+                input.focus();
+            }
+        }
+        
+        // Add message to chat
+        function addMessage(role, content, agent = null) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            
+            const id = Date.now();
+            messageDiv.id = `msg-${id}`;
+            
+            let header = '';
+            if (role === 'assistant') {
+                header = agent ? `🤖 ${agent}` : '🤖 AI Assistant';
+            } else {
+                header = '👤 You';
+            }
+            
+            messageDiv.innerHTML = `<strong>${header}:</strong><br>${formatMessage(content)}`;
+            messagesDiv.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            return id;
+        }
+        
+        // Remove message
+        function removeMessage(id) {
+            const msg = document.getElementById(`msg-${id}`);
+            if (msg) msg.remove();
+        }
+        
+        // Format message (support code blocks)
+        function formatMessage(text) {
+            // Simple markdown-like formatting
+            text = text.replace(/\n/g, '<br>');
+            text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+            
+            // Code blocks
+            text = text.replace(/```(\w+)?\n([\s\S]*?)```/g, function(match, lang, code) {
+                return `<div class="code-block">${code}</div>`;
+            });
+            
+            return text;
+        }
+    </script>
+</body>
+</html>
+
+

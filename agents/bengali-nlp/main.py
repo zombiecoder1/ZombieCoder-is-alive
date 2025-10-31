@@ -22,6 +22,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
+logger = logging.getLogger(__name__)
 
 def init_database():
     """Initialize SQLite database for memory storage"""
@@ -273,11 +274,38 @@ async def chat_completions(request: ChatCompletionsRequest, authorization: Optio
         
         start_time = time.time()
         
-        # Process Bengali text
-        if any('\u0980' <= char <= '\u09FF' for char in user_message):
-            response_text = f"বাংলা প্রশ্নের উত্তর: {user_message} - এটি একটি বাংলা ভাষার প্রক্রিয়াকরণের উদাহরণ।"
-        else:
-            response_text = f"English query response: {user_message} - This is processed by Bengali NLP agent."
+        # Get authentic AI response from Ollama service
+        try:
+            import requests
+            ollama_request = {
+                "prompt": user_message,
+                "model": "deepseek-coder:1.3b",  # Use your available Ollama model
+                "max_tokens": request.max_tokens or 1000,
+                "temperature": request.temperature or 0.7
+            }
+            
+            ollama_response = requests.post(
+                "http://localhost:5252/api/generate",
+                json=ollama_request,
+                timeout=30
+            )
+            
+            if ollama_response.status_code == 200:
+                result = ollama_response.json()
+                response_text = result.get("response", "")
+                if not response_text:
+                    raise Exception("Empty response from Ollama")
+                logger.info(f"✅ Got authentic AI response from Ollama ({len(response_text)} chars)")
+            else:
+                raise Exception(f"Ollama service error: {ollama_response.status_code}")
+                
+        except Exception as e:
+            logger.warning(f"Ollama service unavailable: {e}, using fallback response")
+            # Fallback to simple response if Ollama unavailable
+            if any('\u0980' <= char <= '\u09FF' for char in user_message):
+                response_text = f"দুঃখিত, AI মডেল সেবা এখন উপলব্ধ নেই। আপনার প্রশ্ন: {user_message}"
+            else:
+                response_text = f"Sorry, AI model service is currently unavailable. Your query: {user_message}"
         
         # Store conversation
         store_conversation(session_id, user_message, response_text)

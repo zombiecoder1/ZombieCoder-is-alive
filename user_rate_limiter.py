@@ -217,6 +217,25 @@ class UserRateLimiter:
                 "error_code": "ACCOUNT_INACTIVE"
             }
         
+        # BYPASS ALL LIMITS FOR OWNER TIER OR UNLIMITED FLAG
+        if hasattr(user_limits, 'unlimited') and user_limits.unlimited:
+            return {
+                "valid": True,
+                "user_id": user_id,
+                "user_limits": user_limits,
+                "usage_stats": usage_stats,
+                "bypassed": True
+            }
+        
+        if user_limits.tier == "owner":
+            return {
+                "valid": True,
+                "user_id": user_id,
+                "user_limits": user_limits,
+                "usage_stats": usage_stats,
+                "bypassed": True
+            }
+        
         # Check request token limit
         if request_tokens > user_limits.max_tokens_per_request:
             return {
@@ -342,11 +361,16 @@ class UserRateLimiter:
     def add_user(self, user_config: Dict[str, Any]) -> bool:
         """Add a new user"""
         try:
-            user_limits = UserLimits(**user_config)
+            # Handle unlimited flag
+            user_config_copy = user_config.copy()
+            unlimited = user_config_copy.pop("unlimited", False)
+            user_limits = UserLimits(**user_config_copy)
+            if unlimited:
+                user_limits.unlimited = True
             self.user_limits[user_config["user_id"]] = user_limits
             self.usage_stats[user_config["user_id"]] = UsageStats()
             self.api_key_to_user[user_config["api_key"]] = user_config["user_id"]
-            logger.info(f"✅ Added new user: {user_config['user_id']}")
+            logger.info(f"✅ Added new user: {user_config['user_id']} (unlimited: {unlimited})")
             return True
         except Exception as e:
             logger.error(f"❌ Failed to add user: {e}")
