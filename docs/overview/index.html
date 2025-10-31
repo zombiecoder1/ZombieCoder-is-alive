@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZombieCoder Gateway - Project Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-card li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .feature-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #28a745;
+        }
+
+        .status-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .status-card .status {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .example-box strong {
+            color: #764ba2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 ZombieCoder Gateway</h1>
+            <p>যেখানে কোড ও কথা বলে</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>🎯 কি এই প্রজেক্ট?</h2>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    <strong>ZombieCoder Gateway</strong> একটি <span class="highlight">AI-powered code assistant system</span> যেখানে 
+                    <strong>7টি specialized AI agents</strong> আছে যারা বিভিন্ন কাজ করতে পারে। এটি একটি 
+                    <span class="highlight">100% local AI system</span> - মানে আপনার computer-এ চলবে, internet-এর প্রয়োজন নেই।
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>✅ কি কি কাজ করা যায়?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>1. Code Generation</h4>
+                        <ul>
+                            <li>Python, JavaScript, HTML code</li>
+                            <li>Functions & Classes তৈরি</li>
+                            <li>Complete programs</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>2. Code Review</h4>
+                        <ul>
+                            <li>Bugs খুঁজে বের করা</li>
+                            <li>Security check</li>
+                            <li>Code quality improve</li>
+                            <li>Image processing</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>3. Testing</h4>
+                        <ul>
+                            <li>Unit tests তৈরি</li>
+                            <li>Test cases write</li>
+                            <li>Code validation</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>4. Documentation</h4>
+                        <ul>
+                            <li>README files</li>
+                            <li>API documentation</li>
+                            <li>User guides</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>5. Deployment</h4>
+                        <ul>
+                            <li>Docker setup</li>
+                            <li>Server configuration</li>
+                            <li>Production deployment</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>6. Bengali Language</h4>
+                        <ul>
+                            <li>বাংলায় question</li>
+                            <li>বাংলায় response</li>
+                            <li>Bengali text processing</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>7. Voice Processing</h4>
+                        <ul>
+                            <li>Text-to-speech</li>
+                            <li>Speech-to-text</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>💡 ব্যবহারের উদাহরণ</h2>
+                
+                <div class="example-box">
+                    <strong>Example 1: Code Generate</strong><br>
+                    Question: "Python function লিখো যেটা দুইটা number add করবে"<br>
+                    Response: Complete Python function with code ✅
+                </div>
+
+                <div class="example-box">
+                    <strong>Example 2: Code Review</strong><br>
+                    Question: "এই code-এ bugs আছে কিনা check করো"<br>
+                    Response: Bugs list এবং solutions ✅
+                </div>
+
+                <div class="example-box">
+                    <strong>Example 3: Documentation</strong><br>
+                    Question: "এই project-এর জন্য README তৈরি করো"<br>
+                    Response: Complete README file ✅
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎯 Key Features</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+                    <span class="badge badge-success">7 Specialized Agents</span>
+                    <span class="badge badge-success">100% Local</span>
+                    <span class="badge badge-success">Bengali Support</span>
+                    <span class="badge badge-success">Fast Response</span>
+                    <span class="badge badge-success">Free</span>
+                    <span class="badge badge-success">Unlimited</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 System Status</h2>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <h4>Gateway</h4>
+                        <p>Port 8001</p>
+                        <div class="status">✅ Running</div>
+                    </div>
+
+                    <div class="status-card">
+                        <h4>Agents</h4>
+                        <p>Ports 8002-8007</p>
+                        <div class="status">✅ 6 Active</div>
+                    </div>
+
+                    <div class="status-card">
+                        <h4>Model Service</h4>
+                        <p>Port 5252</p>
+                        <div class="status">✅ Running</div>
+                    </div>
+
+                    <div class="status-card">
+                        <h4>Admin Panel</h4>
+                        <p>Port 3000</p>
+                        <div class="status">✅ Running</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🚀 কীভাবে ব্যবহার করবেন?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>Cursor IDE / VS Code</h4>
+                        <ul>
+                            <li>Model select করুন</li>
+                            <li>Chat-এ question করুন</li>
+                            <li>Code generate করুন</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>API দিয়ে</h4>
+                        <ul>
+                            <li>Terminal থেকে curl</li>
+                            <li>Admin Panel থেকে</li>
+                            <li>Your own app থেকে</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>Admin Panel</h4>
+                        <ul>
+                            <li>Web interface</li>
+                            <li>Monitor status</li>
+                            <li>Manage agents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔧 Requirements</h2>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                        Python 3.8+
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                        Node.js 18+
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                        Ollama (AI model service)
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                        4GB+ RAM
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📚 Documentation</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>Windows Setup</h4>
+                        <p>Complete Windows setup guide</p>
+                        <span class="badge badge-primary">WINDOWS_SETUP_COMPLETE.md</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>Technical Docs</h4>
+                        <p>Technical details & architecture</p>
+                        <span class="badge badge-primary">TECHNICAL_DOCUMENTATION.md</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>Quick Start</h4>
+                        <p>Fast setup instructions</p>
+                        <span class="badge badge-primary">docs/setup/QUICK_START.md</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎉 Summary</h2>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; text-align: center;">
+                    <h3 style="color: white; margin-bottom: 15px;">ZombieCoder Gateway</h3>
+                    <p style="font-size: 1.1em; line-height: 1.8;">
+                        একটি powerful AI system যেখানে code generate, review, test, documentation, 
+                        deployment এবং বাংলায় question করা যায়। 
+                        <strong>সব 100% local, free, এবং unlimited!</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🔗 Useful Links</h3>
+            <div style="margin-top: 15px;">
+                <a href="https://github.com/zombiecoder1/ZombieCoder-is-alive">GitHub Repository</a>
+                <a href="WINDOWS_SETUP_COMPLETE.md">Windows Setup</a>
+                <a href="TECHNICAL_DOCUMENTATION.md">Technical Docs</a>
+                <a href="PROJECT_OVERVIEW.md">Project Overview</a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.8;">
+                <strong>যেখানে কোড ও কথা বলে</strong> 🚀<br>
+                Last Updated: 2025-11-01
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+
